@@ -202,17 +202,28 @@ screen house():
                 text_style "house_button_text"
                 sensitive not force_story
 
-                if stress >= 100:
-                    action Notify("스트레스가 너무 높습니다!") # 화면에 띙 하고 띄워줌
+                if last_work_day == day:
+                    action Notify("오늘의 아르바이트는 끝났다.")
+
+                elif stress >= 100:
+                    action Notify("스트레스가 너무 높습니다!")
+
                 elif condition < 50:
                     action Notify("피로도가 너무 높습니다!")
+
                 else:
                     action [
-                        SetVariable("money", money + 1000),
-                        SetVariable("condition", condition - 50),
-                        SetVariable("stress", min(100, stress + 10)),
-                        SetVariable("face", max(0, face - 5))
+                        Function(start_work),
+                        Show("part_time")
                     ]
+                    
+                # action [
+                #         SetVariable("money", money + 1000),
+                #         SetVariable("condition", condition - 50),
+                #         SetVariable("stress", min(100, stress + 10)),
+                #         SetVariable("face", max(0, face - 5)),
+                #         Hide("part_time")
+                #     ]
             # 상점 및 외출
             textbutton "편의점":
                 style "house_button"
@@ -221,10 +232,9 @@ screen house():
 
                 if stress >= 100:
                     action Notify("스트레스가 너무 높습니다!") # 화면에 띙 하고 띄워줌
+
                 elif condition < 50:
                     action Notify("피로도가 너무 높습니다!")
-                else:
-                    action NullAction() # 편의점 만들면 수정
             # 운동
             textbutton "운동":
                 style "house_button"
@@ -233,8 +243,10 @@ screen house():
 
                 if stress >= 100:
                     action Notify("스트레스가 너무 높습니다!") # 화면에 띙 하고 띄워줌
+
                 elif condition < 50:
                     action Notify("피로도가 너무 높습니다!")
+                    
                 else:
                     action NullAction() # 운동 만들면 수정
             # 세안
