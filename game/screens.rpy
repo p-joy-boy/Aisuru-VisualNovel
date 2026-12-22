@@ -1255,12 +1255,20 @@ style skip_triangle:
 screen notify(message):
 
     zorder 100
-    style_prefix "notify"
 
     frame at notify_appear:
-        text "[message!tq]"
+        xalign 0.5
+        yalign 0.5
 
-    timer 3.25 action Hide('notify')
+        background Solid("#232D43EE")
+        padding (40, 25)
+
+        text "[message!tq]":
+            size 32
+            color "#F0B5CF"
+            xalign 0.5
+
+    timer 2.0 action Hide("notify")
 
 
 transform notify_appear:
