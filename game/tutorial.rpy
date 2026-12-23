@@ -10,6 +10,7 @@ default tutorial_completed = {
     "work": False,
     "exercise": False,
     "wash": False,
+    "wash_mirror": False,
     "shop": False
 }
 default tutorial_active = False
@@ -82,7 +83,18 @@ define exercise_tutorial_data = [{'title': '운동하기', 'description': '장�
 define exercise_sprint_tutorial_data = [{'title': '가속 해금', 'description': 'SHIFT를 누르면 가속합니다.\n스태미나가 소모되며 키를 떼면 회복됩니다.', 'highlight': [(32, 216, 370, 110)]}, {'title': '긴 장애물', 'description': 'SHIFT를 누른 상태에서 SPACE로 점프하세요.\n긴 장애물은 가속 점프로 피할 수 있습니다.', 'highlight': [(820, 740, 330, 110)]}]
 define exercise_slide_tutorial_data = [{'title': '슬라이딩 해금', 'description': '지면에서 아래 방향키(↓)를 누르고 있으면 슬라이딩합니다.\n머리 위 장애물이 완전히 지나갈 때까지 유지하세요.', 'highlight': [(270, 740, 140, 110), (930, 500, 110, 350)]}]
 
-define tutorial_data = {"work": work_tutorial_data, 'exercise': exercise_tutorial_data, 'exercise_sprint': exercise_sprint_tutorial_data, 'exercise_slide': exercise_slide_tutorial_data}
+# 화장실 및 거울 튜토리얼 (실제 게임 상태를 변경하지 않는 예시)
+define wash_tutorial_data = [
+    {"title": "자기관리", "description": "화장실에서 청결도를 높이고 스트레스를 줄일 수 있습니다.\n시설을 이용할 때마다 스트레스가 5 감소합니다.", "highlight": [(30, 25, 345, 180)]},
+    {"title": "시설 이용", "description": "시설을 직접 클릭하여 이용하세요.\n샤워 +20 / 세수 +10 / 용변 +1 / 거울 +10 (완료 시)", "highlight": [(15,55,580,960),(740,80,500,420),(720,510,560,475),(1440,525,310,480)]},
+    {"title": "이용 제한", "description": "화장실은 하루 한 번, 서로 다른 시설을 최대 두 개 이용할 수 있습니다.\n이용한 시설은 검게 표시되며 다시 이용할 수 없습니다.", "highlight": [(30,25,345,180),(1440,525,310,480)]}
+]
+define wash_mirror_tutorial_data = [
+    {"title": "거울 미니게임", "description": "화면에 나타난 원을 하나씩 클릭하세요.\n모든 원을 제거하면 자동으로 화장실로 돌아갑니다.", "highlight": [(665,300,590,340)]},
+    {"title": "난이도와 보상", "description": "스트레스가 높거나 피로가 쌓일수록 원이 많아집니다.\n완료하면 청결도 +10, 스트레스 -5, 행동 횟수 1회 소모됩니다.", "highlight": [(30,25,345,145)]}
+]
+
+define tutorial_data = {"work": work_tutorial_data, 'exercise': exercise_tutorial_data, 'exercise_sprint': exercise_sprint_tutorial_data, 'exercise_slide': exercise_slide_tutorial_data, 'wash': wash_tutorial_data, 'wash_mirror': wash_mirror_tutorial_data}
 
 # ======================================================================================================================================================
 # ======================================================================================================================================================
@@ -153,6 +165,8 @@ screen tutorial(tutorial_type):
         use work_tutorial_preview(step)
     elif tutorial_type.startswith("exercise"):
         use exercise_tutorial_preview(tutorial_type, step)
+    elif tutorial_type in ("wash", "wash_mirror"):
+        use wash_tutorial_preview(tutorial_type, step)
 
     # 전체 화면 어둡게 처리
     add Solid("#080F1D55"):
@@ -165,7 +179,8 @@ screen tutorial(tutorial_type):
     # 설명 패널
     frame:
         xalign 0.5
-        ypos 35
+        # 화장실에서는 시설과 원을 가리지 않도록 설명창을 하단에 배치
+        ypos (680 if tutorial_type in ("wash", "wash_mirror") else 35)
         xysize (1160, 390)
         background Solid("#35415DF5")
         padding (35, 25)
@@ -446,3 +461,37 @@ screen exercise_tutorial_preview(kind, step):
             text "충돌!  속도 감소 / 피로도 +20" size 30
     else:
         add Transform("images/exercise/obstacle_normal.webp", xysize=(85,85)) xpos 940 ypos 765
+
+
+# 화장실 전용 정적 미리보기 (클릭 불가, 스탯 변화 없음)
+screen wash_tutorial_preview(kind, step):
+    if kind == "wash":
+        add "images/wash/bathroom.png" xysize (1920,1080)
+        if step == 2:
+            add "images/wash/toilet_mask.webp" xpos 0 ypos 0
+            text "이용 완료" xpos 1595 ypos 765 xanchor .5 yanchor .5 size 28 color "#FFFFFF"
+        frame:
+            style "wash_panel"
+            xpos 30 ypos 25
+            vbox:
+                spacing 8
+                text "화장실 (예시)" size 32 color "#F1F5FF"
+                text ("남은 행동 횟수: 1 / 2" if step == 2 else "남은 행동 횟수: 2 / 2") size 25 color "#F1F5FF"
+                text "청결도: 60" size 23 color "#F1F5FF"
+                text "스트레스: 20" size 23 color "#F1F5FF"
+    else:
+        add "images/wash/face.png" xysize (1920,1080)
+        frame:
+            style "wash_panel"
+            xpos 30 ypos 25
+            vbox:
+                spacing 10
+                text "거울 (예시)" size 32 color "#F1F5FF"
+                text "모든 원을 클릭하세요." size 25 color "#F1F5FF"
+                text "남은 원: 5 / 5" size 25 color "#F1F5FF"
+        for tx, ty in [(700,350),(920,350),(1220,350),(810,570),(1110,570)]:
+            text "●":
+                xpos tx ypos ty
+                xanchor .5 yanchor .5
+                size 60 color "#ec5e5e"
+                outlines [(2,"#FFFFFF",0,0)]

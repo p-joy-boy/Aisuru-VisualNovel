@@ -258,8 +258,8 @@ init python:
 
         if payment_method == "cash":
             cash_options = [
-                1600, 2200, 3400, 5800,
-                19700, 23500, 51900
+                1000, 2000, 3000, 5000,
+                10000, 20000, 50000
             ]
             available_cash = [
                 cash for cash in cash_options

@@ -244,12 +244,12 @@ screen house():
                         )
                     )
                 )
-            # 세안
-            textbutton "세안":
+            # 화장실
+            textbutton "화장실":
                 style "house_button"
                 text_style "house_button_text"
                 sensitive not force_story
-                action NullAction() # 세안 만들면 수정
+                action Function(start_wash) # 세안 만들면 수정
             # 취침
             textbutton "취침":
                 style "house_button"
