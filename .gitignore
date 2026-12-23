@@ -24,3 +24,7 @@
 /dialogue.tab
 /dialogue.txt
 /strings.json
+
+# BGM 원본 음원 제외
+game/audio/exercise/Jet_Flight.mp3
+game/audio/work/work_bgm.mp3
