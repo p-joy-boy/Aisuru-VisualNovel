@@ -25,6 +25,10 @@
 /dialogue.txt
 /strings.json
 
-# BGM 원본 음원 제외
-game/audio/exercise/Jet_Flight.mp3
+# OpenTracks BGM
+game/audio/home/tmp_bgm.mp3
 game/audio/work/work_bgm.mp3
+game/audio/exercise/Jet_Flight.mp3
+
+# License verification pending
+game/audio/shop & inventory/shop_bgm.mp3

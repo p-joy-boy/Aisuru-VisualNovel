@@ -11,7 +11,8 @@ default tutorial_completed = {
     "exercise": False,
     "wash": False,
     "wash_mirror": False,
-    "shop": False
+    "shop": False,
+    "inventory": False
 }
 default tutorial_active = False
 
@@ -66,7 +67,7 @@ define work_tutorial_data = [
 
     {
         "title": "급여 및 주의사항",
-        "description": "손님 한 명당 500원의 급여를 받습니다.\n거스름돈 계산 실수 또는 카드 결제 실패 시 100원이 차감됩니다.\n스토리 진행도 2단계마다 응대해야 하는 손님이 한 명씩 증가합니다.",
+        "description": "손님 한 명당 1000원의 급여를 받습니다.\n거스름돈 계산 실수 또는 카드 결제 실패 시 300원이 차감됩니다.\n스토리 진행도 2단계마다 응대해야 하는 손님이 한 명씩 증가합니다.",
         "highlight": [
             (1500, 30, 380, 110)
         ]
@@ -94,7 +95,10 @@ define wash_mirror_tutorial_data = [
     {"title": "난이도와 보상", "description": "스트레스가 높거나 피로가 쌓일수록 원이 많아집니다.\n완료하면 청결도 +10, 스트레스 -5, 행동 횟수 1회 소모됩니다.", "highlight": [(30,25,345,145)]}
 ]
 
-define tutorial_data = {"work": work_tutorial_data, 'exercise': exercise_tutorial_data, 'exercise_sprint': exercise_sprint_tutorial_data, 'exercise_slide': exercise_slide_tutorial_data, 'wash': wash_tutorial_data, 'wash_mirror': wash_mirror_tutorial_data}
+define shop_tutorial_data = [{'title': '편의점 이용 안내', 'description': '아르바이트로 번 돈으로 육성에 도움이 되는 상품을 구매하세요.', 'highlight': [(25, 25, 430, 120)]}, {'title': '상품의 종류', 'description': '소모품은 사용하면 사라지고, 영구 장비는 장착 중 효과가 적용됩니다.\n스토리 아이템은 특정 스토리에서 활용할 수 있습니다.', 'highlight': [(520, 228, 980, 38), (520, 495, 980, 38), (520, 762, 980, 38)]}, {'title': '상품 갱신', 'description': '날짜가 바뀐 뒤 방문하면 소모품 2개와 영구 장비 3개의 진열 목록이 갱신됩니다.\n스토리 아이템은 항상 진열됩니다.', 'highlight': [(530, 288, 1000, 174), (530, 558, 1000, 174)]}, {'title': '상품 구매', 'description': '상품을 선택하면 왼쪽에 가격과 효과가 표시됩니다.\n구매하기를 누르고 확인하면 인벤토리에 추가됩니다.', 'highlight': [(25, 205, 390, 730)]}]
+define inventory_tutorial_data = [{'title': '인벤토리 이용 안내', 'description': '구매한 상품을 확인하고 사용할 수 있습니다.\n상단 버튼으로 상품 종류를 변경하세요.', 'highlight': [(715, 160, 1080, 65)]}, {'title': '소모품 사용', 'description': '사용 버튼을 누르면 효과가 적용되고 보유 수량이 줄어듭니다.\n프로틴과 이온음료의 운동 효과는 당일에만 유지됩니다.', 'highlight': [(715, 245, 1050, 145)]}, {'title': '장비 장착 및 해제', 'description': '각 슬롯에는 장비 하나만 장착할 수 있습니다.\n다른 장비를 장착하려면 기존 장비를 먼저 해제하세요.', 'highlight': [(60, 135, 600, 690), (715, 245, 1050, 145)]}, {'title': '오늘의 효과', 'description': '왼쪽 하단에서 프로틴과 이온음료의 당일 효과를 확인하세요.\n날짜가 바뀌면 해당 효과는 사라집니다.', 'highlight': [(85, 830, 550, 155)]}]
+
+define tutorial_data = {"work": work_tutorial_data, 'exercise': exercise_tutorial_data, 'exercise_sprint': exercise_sprint_tutorial_data, 'exercise_slide': exercise_slide_tutorial_data, 'wash': wash_tutorial_data, 'wash_mirror': wash_mirror_tutorial_data, 'shop': shop_tutorial_data, 'inventory': inventory_tutorial_data}
 
 # ======================================================================================================================================================
 # ======================================================================================================================================================
@@ -167,6 +171,10 @@ screen tutorial(tutorial_type):
         use exercise_tutorial_preview(tutorial_type, step)
     elif tutorial_type in ("wash", "wash_mirror"):
         use wash_tutorial_preview(tutorial_type, step)
+    elif tutorial_type == "shop":
+        use shop_tutorial_preview(step)
+    elif tutorial_type == "inventory":
+        use inventory_tutorial_preview(step)
 
     # 전체 화면 어둡게 처리
     add Solid("#080F1D55"):
@@ -178,9 +186,9 @@ screen tutorial(tutorial_type):
 
     # 설명 패널
     frame:
-        xalign 0.5
+        xalign (1.0 if tutorial_type in ("shop", "inventory") else 0.5)
         # 화장실에서는 시설과 원을 가리지 않도록 설명창을 하단에 배치
-        ypos (680 if tutorial_type in ("wash", "wash_mirror") else 35)
+        ypos (680 if tutorial_type in ("wash", "wash_mirror", "shop", "inventory") else 35)
         xysize (1160, 390)
         background Solid("#35415DF5")
         padding (35, 25)
@@ -495,3 +503,106 @@ screen wash_tutorial_preview(kind, step):
                 xanchor .5 yanchor .5
                 size 60 color "#ec5e5e"
                 outlines [(2,"#FFFFFF",0,0)]
+
+
+# V6: 정적 예시. 실제 구매/장착 액션 없음.
+screen shop_tutorial_preview(step):
+    add Solid("#202A40")
+    $ bg = shop_image_path("shop")
+    if bg:
+        add Transform(bg, xysize=(1920,1080))
+    frame:
+        xpos 25 ypos 25 xysize (430,120)
+        background Solid("#202A40EE")
+        text "편의점 (예시)\n소지금: 30,000원" size 32
+    for title, y in [("소모품",228),("영구 장비",495),("스토리 아이템",762)]:
+        fixed:
+            xpos 520 ypos y xysize (980,38)
+            text title align (.5,.5) size 28 bold True
+    for keys, start, gap, y in [(["energy","ion"],650,400,288),(["shoes","soap","pillow"],530,340,558),(["swimsuit","formalwear","bandage"],530,340,823)]:
+        for i, key in enumerate(keys):
+            fixed:
+                xpos start+i*gap ypos y xysize (326,174)
+                use shop_art(key, 170,170)
+                frame:
+                    xpos 180 ypos 55 xysize (120,64)
+                    padding (0,0)
+                    background Solid("#18243DF2")
+                    vbox:
+                        xalign .5
+                        text shop_products[key][0] size 18 xalign .5
+                        text ("{:,}원".format(shop_products[key][1])) size 18 color "#B4D8C5" xalign .5
+    frame:
+        xpos 25 ypos 205 xysize (390,730)
+        padding (20,20)
+        background Solid("#202A40EE")
+        vbox:
+            spacing 18
+            text "상품 정보 (예시)" size 32
+            use shop_art("energy",350,245)
+            text "에너지 드링크" size 30
+            text "컨디션 +30" size 24
+            text "가격: 1,300원" size 27 color "#B4D8C5"
+            text "보유: 0개" size 24
+            frame:
+                xysize (350,65)
+                background Solid("#5360A0")
+                text "구매하기" align (.5,.5) size 26
+
+screen inventory_tutorial_preview(step):
+    add Solid("#202A40")
+    text "인벤토리 (예시)" xpos 60 ypos 35 size 40
+    frame:
+        xpos 60 ypos 135 xysize (600,890)
+        background Solid("#35415DDD")
+        padding (25,25)
+        vbox:
+            spacing 12
+            text "장착 중인 장비" size 34
+            for slot, title in inventory_slots:
+                frame:
+                    xysize (550,140)
+                    background Solid("#28344C")
+                    hbox:
+                        spacing 12
+                        if slot == "clothes" and step == 2:
+                            use shop_art("shoes",100,100)
+                        else:
+                            null width 100 height 100
+                        vbox:
+                            text title size 22 color "#B9C8DF"
+                            text ("운동화" if slot == "clothes" and step == 2 else "미장착") size 26
+                            if slot == "clothes" and step == 2:
+                                text "해제" size 20 color "#B4D8C5"
+            text "오늘의 효과" size 28 color "#B5C9ED"
+            text "근력 보상 2배" size 23 color "#B4D8C5"
+            text "운동 컨디션 소모 -15" size 23 color "#B4D8C5"
+    frame:
+        xpos 690 ypos 135 xysize (1170,890)
+        background Solid("#35415DDD")
+        padding (25,25)
+        vbox:
+            spacing 20
+            hbox:
+                spacing 15
+                for title in ["소모품","영구 장비","스토리 아이템"]:
+                    frame:
+                        xysize (350,65)
+                        background Solid("#5360A0")
+                        text title align (.5,.5) size 26
+            $ example_key = "sportswear" if step == 2 else "energy"
+            frame:
+                xysize (1050,145)
+                background Solid("#28344C")
+                padding (18,12)
+                hbox:
+                    spacing 15
+                    use shop_art(example_key,125,110)
+                    vbox:
+                        xsize 645
+                        text (shop_products[example_key][0] + " / 1개") size 28
+                        text shop_products[example_key][3] size 22 color "#B9C8DF"
+                    frame:
+                        xysize (210,65)
+                        background Solid("#5360A0")
+                        text ("장착" if step == 2 else "사용") align (.5,.5) size 26

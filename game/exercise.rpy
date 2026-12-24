@@ -334,13 +334,26 @@ init python:
         player_left = exercise_player_x
         player_right = player_left + exercise_player_width
 
-        player_bottom = (exercise_ground_y - exercise_jump_height)
-        player_top = player_bottom - (exercise_slide_height if exercise_sliding and exercise_jump_height <= 0 else exercise_player_height)
+        player_bottom = exercise_ground_y - exercise_jump_height
+        player_top = player_bottom - (
+            exercise_slide_height
+            if exercise_sliding and exercise_jump_height <= 0
+            else exercise_player_height
+        )
 
         obstacle_left = obstacle["x"]
         obstacle_right = obstacle_left + obstacle["width"]
         obstacle_bottom = obstacle["bottom"]
         obstacle_top = obstacle_bottom - obstacle["height"]
+
+        # 일반, 연속, 긴 장애물의 충돌 범위 보정
+        if obstacle["kind"] in ("ground", "chain", "long"):
+            player_left += 8
+            player_right -= 8
+            player_bottom -= 5
+            obstacle_left += obstacle["width"] * 0.08
+            obstacle_right -= obstacle["width"] * 0.08
+            obstacle_top += obstacle["height"] * 0.12
 
         return (
             player_left < obstacle_right
@@ -360,6 +373,9 @@ init python:
         exercise_sound("hit")
 
     # 매 프레임 게임 갱신
+    def exercise_effective_cost():
+        return max(0, exercise_base_cost - (15 if inventory_ion_day == day else 0)) + exercise_collisions * exercise_collision_cost
+
     def exercise_current_speed():
         if exercise_hit_timer > 0:
             return exercise_speed * exercise_slow_ratio
@@ -395,11 +411,12 @@ init python:
         sprint = sprint and exercise_can_sprint()
         was_sliding = exercise_sliding
         exercise_sliding = slide and exercise_jump_height <= 0 and exercise_jump_velocity == 0
-        exercise_sprinting = sprint and not exercise_sliding and exercise_hit_timer <= 0 and exercise_stamina >= exercise_stamina_drain * dt
+        stamina_drain = exercise_stamina_drain * (0.75 if inventory_is_equipped("shoes") else 1.0)
+        exercise_sprinting = sprint and not exercise_sliding and exercise_hit_timer <= 0 and exercise_stamina >= stamina_drain * dt
         if exercise_sliding and not was_sliding:
             exercise_sound("slide")
         if exercise_sprinting:
-            exercise_stamina = max(0.0, exercise_stamina - exercise_stamina_drain * dt)
+            exercise_stamina = max(0.0, exercise_stamina - stamina_drain * dt)
         elif not sprint:
             exercise_stamina = min(exercise_stamina_max, exercise_stamina + exercise_stamina_recover * dt)
         current_speed = exercise_current_speed()
@@ -470,6 +487,7 @@ init python:
 
         global muscle
         global condition
+        global face
 
         global exercise_hit_timer
 
@@ -488,11 +506,14 @@ init python:
         # 근육 증가량
         exercise_reward = (renpy.random.randint(3, 4) + exercise_growth_bonus() + exercise_bonus)
         # 피로도 소모량
-        exercise_cost = (exercise_base_cost + exercise_collisions * exercise_collision_cost)
+        exercise_cost = exercise_effective_cost()
+        if inventory_protein_day == day:
+            exercise_reward *= 2
 
         exercise_reward = min(exercise_reward, max(0, 100 - muscle))
         muscle = min(100, muscle + exercise_reward)
         condition = max(0, condition - exercise_cost)
+        face = max(0, face - (round(50 * 0.75) if inventory_is_equipped("sportswear") else 50))
         exercise_count += 1
         last_exercise_day = day
     
@@ -682,7 +703,7 @@ init python:
             txt("remaining", "남은 장애물  %d개" % remaining, 1520, 43, 29)
             rect("#121A2B", 1520, 87, 348, 14)
             rect("#A8B5EF", 1520, 87, 348 * remaining / max(1, exercise_target_obstacles), 14)
-            txt("cost", "예상 피로도  -%d" % (exercise_base_cost + exercise_collisions * exercise_collision_cost), 1520, 117, 25, "#F0B5CF")
+            txt("cost", "예상 피로도  -%d" % exercise_effective_cost(), 1520, 117, 25, "#F0B5CF")
             rect("#232D43E8", 32, 216, 370, 110 if exercise_can_sprint() else 46)
             if exercise_can_sprint():
                 txt("stamina", "SPRINT  %d / %d" % (exercise_stamina, exercise_stamina_max), 52, 226, 24)

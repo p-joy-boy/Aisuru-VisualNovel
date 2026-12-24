@@ -20,10 +20,10 @@ define wash_stress_reduction = 5     # 시설 이용 1회당 스트레스 감소
 # 시설별 이름 및 청결도 증가량
 # 구조: "시설 ID": ("표시 이름", 청결도 증가량)
 define wash_facilities = {
-    "shower": ("샤워", 20),
-    "sink": ("세수", 10),
-    "toilet": ("용변", 1),
-    "mirror": ("거울", 10)
+    "shower": ("샤워", 25),
+    "sink": ("세수", 20),
+    "toilet": ("용변", 10),
+    "mirror": ("거울", 35)
 }
 
 # 거울 미니게임 난이도 설정
@@ -49,10 +49,10 @@ init python:
         # 구조: "시설 ID": ("파일 이름", 음량)
         # 음량 1.0 = 100%
         clips = {
-            "shower": ("shawer", .85),
+            "shower": ("shawer", 0.85),
             "sink": ("wash_hands", 1.0),
-            "toilet": ("toilet", .8),
-            "pop": ("bubble_pop", .55)
+            "toilet": ("toilet", 0.8),
+            "pop": ("bubble_pop", 1.0)
         }
         name, volume = clips[facility]
         # 원 클릭 효과음은 전용 채널에서 재생
@@ -70,7 +70,7 @@ init python:
         global last_wash_day, wash_action_count, wash_used_facilities
         # 하루에 한 번만 화장실에 입장할 수 있음
         if last_wash_day == day:
-            renpy.notify("오늘은 이미 화장실을 이용했습니다.")
+            error_notify("오늘은 이미 화장실을 이용했습니다.", "wash")
             return
         # 입장 날짜 기록
         last_wash_day = day
@@ -99,6 +99,10 @@ init python:
             return
         # 시설 이름 및 청결도 증가량 가져오기
         name, gain = wash_facilities[facility]
+        if inventory_is_equipped("soap"):
+            gain += {"sink": 10, "mirror": 5}.get(facility, 0)
+        elif inventory_is_equipped("shampoo") and facility == "shower":
+            gain += 15
         # 청결도 증가 (최대 100)
         face = min(100, face + gain)
         # 스트레스 감소 (최소 0)
@@ -146,11 +150,7 @@ init python:
         # 원 개수 계산
         # 기본 개수 + 스트레스에 따른 추가 개수 + 피로 상태에 따른 추가 개수
         # condition은 높을수록 충분히 휴식한 상태이므로 100-condition을 사용
-        wash_target_count = (
-            wash_target_base
-            + int(stress // wash_target_stress_step)
-            + int((100-condition) // wash_target_condition_step)
-        )
+        wash_target_count = (wash_target_base + int(stress // wash_target_stress_step) + int((100-condition) // wash_target_condition_step))
         # 원이 생성될 수 있는 좌표 목록
         # X좌표: 480 이상 1450 미만
         # Y좌표: 250 이상 850 미만

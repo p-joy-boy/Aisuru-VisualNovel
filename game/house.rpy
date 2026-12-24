@@ -64,7 +64,6 @@ style house_status_text is default:
 screen house_stat(name, stat, bar_color):
     vbox:
         spacing 10
-
         hbox:
             xsize 394
             text name:
@@ -72,7 +71,6 @@ screen house_stat(name, stat, bar_color):
             text "[stat] / 100":
                 style "house_status_text"
                 xalign 1.0
-
         bar:
             value stat
             range 100
@@ -87,6 +85,10 @@ screen house_stat(name, stat, bar_color):
 # ======================================================================================================================================================
 
 screen house():
+    on "show" action Function(start_house_bgm)
+    on "hide" action Function(stop_house_bgm)
+    timer 0.1 repeat True action Function(sync_house_bgm)
+    
     # 자유 육성 기간 및 스토리 강제 진행 판정
     $ free_day = day - last_story_day
     $ force_story = free_day >= max_free_day
@@ -136,7 +138,7 @@ screen house():
                     text "소지금":
                         size 22
                         color "#B9C8DF"
-                    text "[money]원":
+                    text "[money:,]원":
                         size 38
                         color "#F1F5FF"
                     add Solid("#465473"):
@@ -152,7 +154,7 @@ screen house():
             use house_stat("청결", face, "#B5C9ED")
             use house_stat("근육", muscle, "#B4D8C5")
             use house_stat("스트레스", stress, "#E6B5CF")
-            use house_stat("피로도", condition, "#9AC6ED")
+            use house_stat("컨디션", condition, "#b19aed")
             # 구분선
             add Solid("#596780"):
                 xsize 394
@@ -200,67 +202,36 @@ screen house():
                 style "house_button"
                 text_style "house_button_text"
                 sensitive not force_story
-
-                if last_work_day == day:
-                    action Notify("오늘의 아르바이트는 끝났다.")
-
-                elif stress >= 100:
-                    action Notify("스트레스가 너무 높습니다!")
-
-                elif condition < 50:
-                    action Notify("피로가 너무 많이 쌓였습니다!")
-
-                else:
-                    action [
-                        Function(start_work),
-                        Show("part_time")
-                    ]
-                    
-            # 상점 및 외출
+                action Function(request_house_activity, "work")
+            # 편의점
             textbutton "편의점":
                 style "house_button"
                 text_style "house_button_text"
                 sensitive not force_story
-
-                if stress >= 100:
-                    action Notify("스트레스가 너무 높습니다!") # 화면에 띙 하고 띄워줌
-
-                elif condition < 50:
-                    action Notify("피로도가 너무 높습니다!")
+                action Function(request_house_activity, "shop")
+            # 인벤토리
+            textbutton "인벤토리":
+                style "house_button"
+                text_style "house_button_text"
+                action Function(request_house_activity, "inventory")
             # 운동
             textbutton "운동":
                 style "house_button"
+                text_style "house_button_text"
                 sensitive not force_story
-                action If(
-                    last_exercise_day == day,
-                    Notify("오늘의 운동은 끝났다."),
-                    If(
-                        stress >= 100, 
-                        Notify("스트레스가 너무 높습니다!"),
-                        If(
-                            condition < 50,
-                            Notify("피로가 너무 많이 쌓였습니다!"),
-                            [Function(start_exercise), Show("exercise")]
-                        )
-                    )
-                )
+                action Function(request_house_activity, "exercise")
             # 화장실
             textbutton "화장실":
                 style "house_button"
                 text_style "house_button_text"
                 sensitive not force_story
-                action Function(start_wash) # 세안 만들면 수정
+                action Function(request_house_activity, "wash")
             # 취침
             textbutton "취침":
                 style "house_button"
                 text_style "house_button_text"
                 sensitive not force_story
-                action [
-                    SetVariable("day", day + 1),
-                    SetVariable("condition", 100),
-                    SetVariable("face", max(0, face - 5)),
-                    SetVariable("stress", max(0, stress - 3))
-                ]
+                action Function(request_house_activity, "sleep")
             # 구분선
             add Solid("#596780"):
                 xsize 644
@@ -269,8 +240,4 @@ screen house():
             textbutton "스토리 진행":
                 style "house_story_button"
                 text_style "house_story_button_text"
-                action [
-                    SetVariable("story", story + 1),
-                    SetVariable("day", day + 1),
-                    SetVariable("last_story_day", day + 1)
-                ]
+                action Function(request_house_activity, "story")

@@ -4,8 +4,8 @@
 # ======================================================================================================================================================
 # ======================================================================================================================================================
 
-define work_pay_per_customer = 500
-define work_error_penalty = 100
+define work_pay_per_customer = 1000
+define work_error_penalty = 300
 define register_max_length = 8
 
 define product_data = [
@@ -61,22 +61,22 @@ init python:
 
 define work_sounds = {
     "scan":  ("<to 0.25>audio/work/barcode_scan.mp3", 0.35),
-    "key":   ("<from 0.08 to 0.23>audio/work/calculator.mp3", 0.30),
-    "card":  ("audio/work/card_reader.mp3", 0.65),
-    "cash":  ("<to 1.2>audio/work/cash_register.mp3", 0.80),
-    "bell":  ("audio/work/door_bell.mp3", 0.55),
+    "key":   ("<from 0.08 to 0.23>audio/work/calculator.mp3", 1.0),
+    "card":  ("audio/work/card_reader.mp3", 1.0),
+    "cash":  ("<to 1.2>audio/work/cash_register.mp3", 0.8),
+    "bell":  ("audio/work/door_bell.mp3", 0.6),
     "error": ("<from 0.55 to 1.1>audio/work/error.mp3", 1.0),
-    "bag":   ("<from 0.6 to 1.5>audio/work/plastic_bag.mp3", 0.75),
-    "place": ("<from 0.1 to 0.65>audio/work/product_place.mp3", 0.40)
+    "bag":   ("<from 0.6 to 1.5>audio/work/plastic_bag.mp3", 1.0),
+    "place": ("<from 0.1 to 0.65>audio/work/product_place.mp3", 0.9)
 }
 
 define customer_voices = {
     "grandfather.png": ("<from 0.15 to 1.65>audio/work/grandfather.mp3", 0.45),
-    "grandmother.png": ("<from 0.05 to 1.65>audio/work/grandmother.mp3", 0.25),
-    "young_man.png": ("<from 2.65 to 3.8>audio/work/man.mp3", 0.35),
+    "grandmother.png": ("<from 0.05 to 1.65>audio/work/grandmother.mp3", 0.5),
+    "young_man.png": ("<from 2.65 to 3.8>audio/work/man.mp3", 0.7),
     "young_woman.png": ("audio/work/woman.mp3", 1.0),
-    "boy.png": ("<to 1.2>audio/work/young_boy.mp3", 0.15),
-    "girl.png": ("audio/work/young_girl.mp3", 0.85)
+    "boy.png": ("<to 1.2>audio/work/young_boy.mp3", 0.5),
+    "girl.png": ("audio/work/young_girl.mp3", 1.0)
 }
 
 # ======================================================================================================================================================
@@ -399,6 +399,17 @@ init python:
             x, y = product_position(i)
             item.snap(x, y, 0.3)
 
+    def work_auto_pack():
+        global packed_products, work_phase, payment_message, hovered_product
+        if tutorial_active or work_phase != "packing" or not inventory_is_equipped("auto_pack"):
+            return
+        packed_products = list(range(len(work_products)))
+        hovered_product = None
+        work_phase = "bag_return"
+        payment_message = "봉투를 건네주세요."
+        play_work_sound("bag")
+        play_customer_voice()
+
     def give_bag():
         global work_phase
         global payment_message
@@ -454,7 +465,7 @@ init python:
         money += salary
         condition = max(0, condition - 50)
         stress = min(100, stress + 10)
-        face = max(0, face - 5)
+        face = max(0, face - (30 + served_customers * 2))
         
         renpy.music.stop(channel="work_sfx", fadeout=0.2)
         renpy.music.stop(channel="work_voice", fadeout=0.2)
@@ -465,7 +476,7 @@ init python:
         renpy.notify("아르바이트 완료! +" + str(salary) + "원")
 
     def start_work_audio():
-        renpy.music.play("audio/work/work_bgm.mp3", channel="work_bgm", loop=True, fadein=0.3, relative_volume=0.25)
+        renpy.music.play("audio/work/work_bgm.mp3", channel="work_bgm", loop=True, fadein=0.3, relative_volume=0.8)
 
     def stop_work_audio():
         renpy.music.stop(channel="work_bgm", fadeout=0.5)
@@ -536,6 +547,15 @@ screen part_time():
     use work_customer()
     use work_items()
     use work_payment()
+
+    if work_phase == "packing" and inventory_is_equipped("auto_pack") and not tutorial_active:
+        textbutton "자동 봉지 담기":
+            xpos 1640
+            ypos 650
+            xysize (250, 55)
+            style "house_button"
+            text_size 22
+            action Function(work_auto_pack)
 
     use work_progress()
     use work_result()
@@ -617,22 +637,32 @@ screen cash_register():
         add "images/work/calculator.png":
             xysize (520, 420)
         # LCD 화면
-        vbox:
+        fixed:
             xpos 130
-            ypos 55
-            xsize 265
-            spacing 0
-            text "상품 합계: [total_price]원":
-                size 19
+            ypos 53
+            xysize (265, 80)
+            text "상품 합계: [total_price:,]원":
+                xpos 0
+                ypos 0
+                size 16
                 color "#263F32"
             if work_phase in ("cash", "cash_return"):
-                text "받은 금액: [received_cash]원":
-                    size 18
+                text "받은 금액: [received_cash:,]원":
+                    xpos 0
+                    ypos 19
+                    size 16
                     color "#263F32"
+                if inventory_is_equipped("calculator") and not tutorial_active:
+                    text "거스름돈: [change_money:,]원":
+                        xpos 0
+                        ypos 38
+                        size 16
+                        color "#286347"
             text (register_input or "0"):
-                size 24
-                color "#263F32"
                 xalign 1.0
+                ypos 54
+                size 22
+                color "#263F32"
         # 숫자 버튼 좌표
         $ keys = [
             ("7", 123, 152),
