@@ -3,7 +3,7 @@
 # ======================================================================================================================================================
 
 default day = 1
-default max_day = 66
+default max_day = 50
 define max_free_day = 5 # 자유 육성 최대날짜
 default last_story_day = 1
 default story = 1
@@ -85,13 +85,14 @@ screen house_stat(name, stat, bar_color):
 # ======================================================================================================================================================
 
 screen house():
-    on "show" action Function(start_house_bgm)
+    key "rollback" action NullAction()
+    on "show" action [Function(start_house_bgm), Function(check_tutorial, "house")]
     on "hide" action Function(stop_house_bgm)
     timer 0.1 repeat True action Function(sync_house_bgm)
     
     # 자유 육성 기간 및 스토리 강제 진행 판정
     $ free_day = day - last_story_day
-    $ force_story = free_day >= max_free_day
+    $ force_story = v2_due()
     # 집 배경
     add "bg M_house_room":
         blur 5
@@ -106,7 +107,7 @@ screen house():
         xpos 40
         ypos 20
         spacing 5
-        text "집에서 보내는 시간":
+        text ("행사판  DAY %d / 24    AI 의존도 %d / 18" % (day, v2_dependency) if v2_short else "집에서 보내는 시간"):
             size 36
             color "#F1F5FF"
 
@@ -161,7 +162,7 @@ screen house():
                 ysize 2
             # 현재 활동 가능 여부
             if force_story:
-                text "스토리 진행 필요":
+                text "일정 도달   회복 가능":
                     size 24
                     color "#E6B5CF"
             elif stress >= 100:
@@ -176,9 +177,33 @@ screen house():
                 text "활동 가능":
                     size 24
                     color "#B4D8C5"
-            text "자유 육성: [free_day] / [max_free_day]일":
+            text ("다음 일정: DAY %d" % v2_next()[0] if v2_next() else "일정 종료"):
                 size 22
                 color "#B9C8DF"
+
+# ======================================================================================================================================================
+# AI 비서 캐릭터
+# ======================================================================================================================================================
+
+    fixed:
+        xpos 500
+        ypos 140
+        xysize (590, 880)
+        button:
+            background None
+            hover_background Solid("#FFFFFF10")
+            xysize (590, 790)
+            action Function(v2_ai_open)
+            add Transform("AI_normal", xysize=(590, 790), fit="contain"):
+                xalign 0.5
+                yalign 1.0
+        textbutton "아이와 대화":
+            style "house_button"
+            xsize 400
+            ysize 70
+            xalign 0.5
+            ypos 800
+            action Function(v2_ai_open)
 
 # ======================================================================================================================================================
 # 오른쪽 활동 패널
@@ -190,7 +215,7 @@ screen house():
         ypos 140
         xysize (700, 880)
         vbox:
-            spacing 20
+            spacing 10
             text "오늘의 활동":
                 size 36
                 color "#F1F5FF"
@@ -207,7 +232,6 @@ screen house():
             textbutton "편의점":
                 style "house_button"
                 text_style "house_button_text"
-                sensitive not force_story
                 action Function(request_house_activity, "shop")
             # 인벤토리
             textbutton "인벤토리":
@@ -218,26 +242,34 @@ screen house():
             textbutton "운동":
                 style "house_button"
                 text_style "house_button_text"
-                sensitive not force_story
                 action Function(request_house_activity, "exercise")
             # 화장실
             textbutton "화장실":
                 style "house_button"
                 text_style "house_button_text"
-                sensitive not force_story
                 action Function(request_house_activity, "wash")
             # 취침
-            textbutton "취침":
+            textbutton ("휴식" if force_story else "취침"):
                 style "house_button"
                 text_style "house_button_text"
-                sensitive not force_story
-                action Function(request_house_activity, "sleep")
+                action If(force_story, Show("house_recovery_confirm"), Function(request_house_activity, "sleep"))
             # 구분선
             add Solid("#596780"):
                 xsize 644
                 ysize 2
+            if v2_next():
+                text ("다음: " + v2_next()[1]) size 25 color "#B5C9ED"
+                if v2_missing():
+                    text (" / ".join(v2_missing())) size 21 color "#E6B5CF"
+                else:
+                    text "진행 조건 충족" size 21 color "#B4D8C5"
             # 스토리 진행
             textbutton "스토리 진행":
                 style "house_story_button"
                 text_style "house_story_button_text"
-                action Function(request_house_activity, "story")
+                action Function(v2_request_story)
+    textbutton "?":
+        style "house_button"
+        xysize (65, 55)
+        pos (710 if v2_short else 450, 20)
+        action Function(open_tutorial, "house")

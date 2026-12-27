@@ -510,10 +510,10 @@ init python:
         if inventory_protein_day == day:
             exercise_reward *= 2
 
-        exercise_reward = min(exercise_reward, max(0, 100 - muscle))
+        exercise_reward = min(exercise_reward * (4 if v2_short else 1), max(0, 100 - muscle))
         muscle = min(100, muscle + exercise_reward)
         condition = max(0, condition - exercise_cost)
-        face = max(0, face - (round(50 * 0.75) if inventory_is_equipped("sportswear") else 50))
+        face = max(0, face - (10 if v2_short else round(50 * 0.75) if inventory_is_equipped("sportswear") else 50))
         exercise_count += 1
         last_exercise_day = day
     
@@ -765,6 +765,7 @@ init python:
 # ======================================================================================================================================================
 
 screen exercise():
+    key "rollback" action NullAction()
     modal True
     zorder 50
     on "show" action Function(exercise_enter)

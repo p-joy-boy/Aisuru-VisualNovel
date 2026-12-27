@@ -147,7 +147,7 @@ init python:
         global customer_visible
         global current_customer
 
-        customer_goal = 3 + (story - 1) // 2
+        customer_goal = 3 if v2_short else min(5, 3 + (story - 1) // 4)
         work_session_id += 1
         served_customers = 0
         payment_errors = 0
@@ -200,7 +200,7 @@ init python:
         terminal_message = "결제 대기"
 
         # 상품 개수 무작위 결정
-        count = renpy.random.randint(1, 6)
+        count = renpy.random.randint(1, 3 if v2_short else 6)
 
         # 상품 종류 무작위 결정
         work_products = [
@@ -530,6 +530,7 @@ transform customer_fade_out:
 # ======================================================================================================================================================
 
 screen part_time():
+    key "rollback" action NullAction()
     modal True
     zorder 50
 

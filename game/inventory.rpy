@@ -113,6 +113,7 @@ screen inventory_item(key):
 # ======================================================================================================================================================
 
 screen inventory():
+    key "rollback" action NullAction()
     modal True
     zorder 50
     on "show" action Function(check_tutorial, "inventory")

@@ -1,4 +1,4 @@
-﻿################################################################################
+################################################################################
 ## 초기화
 ################################################################################
 
@@ -203,6 +203,7 @@ style input:
 ## https://www.renpy.org/doc/html/screen_special.html#choice
 
 screen choice(items):
+    key "rollback" action NullAction()
     style_prefix "choice"
 
     vbox:
@@ -233,25 +234,30 @@ style choice_button_text is default:
 ## 퀵메뉴는 게임 외 메뉴 접근성을 높여주기 위해 게임 내에 표시됩니다.
 
 screen quick_menu():
-
-    ## 다른 화면 위에 표시되는지 확인합니다.
     zorder 100
-
     if quick_menu:
+        $ raising = renpy.get_screen("house") is not None
+        if not raising or not any(renpy.get_screen(n) for n in ("part_time", "exercise", "wash", "wash_mirror", "shop", "inventory", "v2_ai_home", "tutorial", "house_transition", "house_recovery_confirm", "v2_story_block")):
+            hbox:
+                style_prefix "aisuru_quick"
+                align (0.5, 1.0)
+                spacing 12
+                if not raising:
+                    textbutton "대사록" action ShowMenu("history")
+                    textbutton "넘기기" action Skip() alternate Skip(fast=True, confirm=True)
+                    textbutton "자동진행" action Preference("auto-forward", "toggle")
+                textbutton "저장" action ShowMenu("save")
+                textbutton "불러오기" action ShowMenu("load")
+                textbutton "설정" action ShowMenu("preferences")
 
-        hbox:
-            style_prefix "quick"
-            style "quick_menu"
-
-            textbutton _("되감기") action Rollback()
-            textbutton _("대사록") action ShowMenu('history')
-            textbutton _("넘기기") action Skip() alternate Skip(fast=True, confirm=True)
-            textbutton _("자동진행") action Preference("auto-forward", "toggle")
-            textbutton _("저장하기") action ShowMenu('save')
-            textbutton _("Q.저장하기") action QuickSave()
-            textbutton _("Q.불러오기") action QuickLoad()
-            textbutton _("설정") action ShowMenu('preferences')
-
+style aisuru_quick_button is button:
+    background Solid("#17243CDD")
+    hover_background Solid("#6575A8")
+    padding (18, 8)
+style aisuru_quick_button_text is button_text:
+    size 22
+    color "#E9EEFF"
+    hover_color "#FFFFFF"
 
 ## 플레이어가 UI(스크린)을 일부러 숨기지 않는 한 퀵메뉴가 게임 내에 오버레이로
 ## 출력되게 합니다.
@@ -296,10 +302,11 @@ screen navigation():
 
         if main_menu:
 
-            textbutton _("시작하기") action Start()
+            textbutton _("새 게임") action Start()
 
         else:
 
+            textbutton "게임 계속" action Return()
             textbutton _("대사록") action ShowMenu("history")
 
             textbutton _("저장하기") action ShowMenu("save")
@@ -336,6 +343,10 @@ style navigation_button_text is gui_button_text
 style navigation_button:
     size_group "navigation"
     properties gui.button_properties("navigation_button")
+    background Solid("#35415D")
+    hover_background Solid("#796A9C")
+    xsize 340
+    padding (15, 10)
 
 style navigation_button_text:
     properties gui.text_properties("navigation_button")
@@ -348,31 +359,37 @@ style navigation_button_text:
 ## https://www.renpy.org/doc/html/screen_special.html#main-menu
 
 screen main_menu():
-
-    ## 이렇게 하면 다른 메뉴 화면이 모두 교체됩니다.
     tag menu
-
     add gui.main_menu_background
-
-    ## 이 빈 프레임은 기본 메뉴를 어둡게 만듭니다.
+    add Solid("#101A3855")
     frame:
-        style "main_menu_frame"
-
-    ## use 명령어로 스크린 내에 다른 스크린을 불러옵니다. 메인 메뉴 스크린의 내
-    ## 용물은 navigation 스크린에 있습니다.
-    use navigation
-
-    if gui.show_name:
-
+        background Solid("#101A35CC")
+        xysize (600, 1080)
+        padding (70, 55)
         vbox:
-            style "main_menu_vbox"
+            spacing 14
+            text "Aisuru" size 108 color "#F4E7FF"
+            text "아이스루" size 34 color "#D6C5EF"
+            add Solid("#A9B5E0") xysize (400, 2)
+            null height 8
+            textbutton "새 게임" style "aisuru_nav_button" action Start()
+            textbutton "이어하기" style "aisuru_nav_button" action Continue()
+            textbutton "불러오기" style "aisuru_nav_button" action ShowMenu("load")
+            textbutton "환경설정" style "aisuru_nav_button" action ShowMenu("preferences")
+            textbutton "제작 정보" style "aisuru_nav_button" action ShowMenu("about")
+            textbutton "종료" style "aisuru_nav_button" action Quit(confirm=True)
+            null height 20
+            text "VERSION [config.version]" size 20 color "#B5C9ED"
 
-            text "[config.name!t]":
-                style "main_menu_title"
-
-            text "[config.version]":
-                style "main_menu_version"
-
+style aisuru_nav_button is button:
+    xysize (440, 70)
+    background Solid("#35415DAA")
+    hover_background Solid("#796A9C")
+    padding (20, 10)
+style aisuru_nav_button_text is button_text:
+    size 32
+    color "#F1F5FF"
+    hover_color "#FFFFFF"
 
 style main_menu_frame is empty
 style main_menu_vbox is vbox
@@ -418,7 +435,7 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
     if main_menu:
         add gui.main_menu_background
     else:
-        add gui.game_menu_background
+        add Solid("#172239")
 
     frame:
         style "game_menu_outer_frame"
@@ -499,7 +516,7 @@ style game_menu_outer_frame:
     bottom_padding 45
     top_padding 180
 
-    background "gui/overlay/game_menu.png"
+    background Solid("#172239DD")
 
 style game_menu_navigation_frame:
     xsize 420
@@ -636,7 +653,7 @@ screen file_slots(title):
 
                         add FileScreenshot(slot) xalign 0.5
 
-                        text FileTime(slot, format=_("{#file_time}%A, %B %d %Y, %H:%M"), empty=_("빈 슬롯")):
+                        text FileTime(slot, format=_("{#file_time}%Y-%m-%d %H:%M"), empty=_("빈 슬롯")):
                             style "slot_time_text"
 
                         text FileSaveName(slot):
@@ -711,6 +728,8 @@ style page_button_text:
 
 style slot_button:
     properties gui.button_properties("slot_button")
+    background Solid("#35415D")
+    hover_background Solid("#796A9C")
 
 style slot_button_text:
     properties gui.text_properties("slot_button")
@@ -1202,16 +1221,17 @@ screen skip_indicator():
     zorder 100
     style_prefix "skip"
 
-    frame:
+    if not renpy.get_screen("house"):
+        frame:
 
-        hbox:
-            spacing 9
+            hbox:
+                spacing 9
 
-            text _("넘기는 중")
+                text _("넘기는 중")
 
-            text "▸" at delayed_blink(0.0, 1.0) style "skip_triangle"
-            text "▸" at delayed_blink(0.2, 1.0) style "skip_triangle"
-            text "▸" at delayed_blink(0.4, 1.0) style "skip_triangle"
+                text ">" at delayed_blink(0.0, 1.0) style "skip_triangle"
+                text ">" at delayed_blink(0.2, 1.0) style "skip_triangle"
+                text ">" at delayed_blink(0.4, 1.0) style "skip_triangle"
 
 
 ## 이 transform으로 화살표를 순서대로 페이드인/페이드아웃합니다.
@@ -1513,23 +1533,6 @@ style pref_vbox:
 
 ## 마우스가 없고 화면이 작을 가능성이 높으므로, 퀵메뉴 버튼의 크기를 키우고 가짓
 ## 수를 줄입니다.
-screen quick_menu():
-    variant "touch"
-
-    zorder 100
-
-    if quick_menu:
-
-        hbox:
-            style "quick_menu"
-            style_prefix "quick"
-
-            textbutton _("되감기") action Rollback()
-            textbutton _("넘기기") action Skip() alternate Skip(fast=True, confirm=True)
-            textbutton _("자동진행") action Preference("auto-forward", "toggle")
-            textbutton _("메뉴") action ShowMenu()
-
-
 style window:
     variant "small"
     background "gui/phone/textbox.png"

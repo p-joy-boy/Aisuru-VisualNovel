@@ -10,16 +10,18 @@ define shop_products = {
     "protein": ("프로틴 음료", 1300, "consumable", "당일 운동 근력 보상 2배"),
     "burger": ("햄버거", 2000, "consumable", "컨디션 +15, 스트레스 -15"),
     "ion": ("이온음료", 1000, "consumable", "스트레스 -5, 당일 운동 컨디션 소모 -15"),
-    "shoes": ("운동화", 12000, "equipment", "스태미나 소모 25% 감소"),
-    "sportswear": ("운동복", 15000, "equipment", "운동 후 청결 감소량 0.75배"),
-    "soap": ("비누", 5000, "equipment", "세수 +10, 거울 +5"),
-    "shampoo": ("샴푸", 8000, "equipment", "샤워 청결 +15"),
-    "calculator": ("계산기", 15000, "equipment", "거스름돈 정답 표시"),
-    "pillow": ("베개", 10000, "equipment", "수면 스트레스 추가 -3, 청결 감소량 2"),
-    "auto_pack": ("자동 포장 도구", 15000, "equipment", "자동 포장 버튼 활성화"),
-    "swimsuit": ("수영복", 25000, "story", "스토리 아이템"),
-    "formalwear": ("잘 차려진 옷", 30000, "story", "스토리 아이템"),
-    "bandage": ("밴드", 2000, "story", "스토리 아이템")
+    "shoes": ("운동화", 5000, "equipment", "스태미나 소모 25% 감소"),
+    "sportswear": ("운동복", 6000, "equipment", "운동 후 청결 감소량 0.75배"),
+    "soap": ("비누", 2000, "equipment", "세수 +10, 거울 +5"),
+    "shampoo": ("샴푸", 3000, "equipment", "샤워 청결 +15"),
+    "calculator": ("계산기", 5000, "equipment", "거스름돈 정답 표시"),
+    "pillow": ("베개", 4000, "equipment", "수면 스트레스 추가 -3, 청결 감소량 2"),
+    "auto_pack": ("자동 포장 도구", 5000, "equipment", "자동 포장 버튼 활성화"),
+    "swimsuit": ("수영복", 8000, "story", "스토리 아이템"),
+    "formalwear": ("잘 차려진 옷", 9000, "story", "스토리 아이템"),
+    "bandage": ("밴드", 1000, "story", "스토리 아이템"),
+    "necklace": ("목걸이", 5000, "story", "코코네 생일 선물"),
+    "ring": ("반지", 5000, "story", "노조미 생일 선물")
 }
 
 # ======================================================================================================================================================
@@ -31,7 +33,7 @@ define shop_products = {
 default shop_stock_day = 0
 default shop_consumables = []
 default shop_equipment = []
-default shop_inventory = {}
+default shop_inventory = {"bandage": 1}
 
 # ======================================================================================================================================================
 # ======================================================================================================================================================
@@ -58,7 +60,9 @@ init python:
         shop_stock_day = day
 
     def shop_story_stock():
-        return [key for key in shop_products if shop_products[key][2] == "story"]
+        if v2_short:
+            return {"movie": ["formalwear"], "birthday": ["necklace", "ring"], "pool": ["swimsuit"]}.get(v2_next()[2], []) if v2_next() else []
+        return [key for key, start, end in (("formalwear",3,9), ("necklace",22,26), ("ring",22,26), ("swimsuit",26,28)) if last_story_day >= start and last_story_day < end]
 
     def shop_owned(key):
         return shop_inventory.get(key, 0)
@@ -113,7 +117,7 @@ define shop_image_names = {"energy":"energy_drink",
                         "auto_pack":"auto_machine", 
                         "swimsuit":"swimsuit", 
                         "formalwear":"formalwear", 
-                        "bandage":"bandage"}
+                        "bandage":"bandage", "necklace":"necklace", "ring":"ring"}
 
 init python:
     def shop_image_path(stem):
@@ -192,6 +196,7 @@ screen shop_shelf_item(key, x, y, w, selected):
 # ======================================================================================================================================================
 
 screen shop():
+    key "rollback" action NullAction()
     modal True
     zorder 50
     on "show" action [Function(start_shop_bgm), Function(check_tutorial, "shop")]

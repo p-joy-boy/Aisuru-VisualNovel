@@ -12,7 +12,9 @@ default tutorial_completed = {
     "wash": False,
     "wash_mirror": False,
     "shop": False,
-    "inventory": False
+    "inventory": False,
+    "ai": False,
+    "house": False
 }
 default tutorial_active = False
 
@@ -67,7 +69,7 @@ define work_tutorial_data = [
 
     {
         "title": "급여 및 주의사항",
-        "description": "손님 한 명당 1000원의 급여를 받습니다.\n거스름돈 계산 실수 또는 카드 결제 실패 시 300원이 차감됩니다.\n스토리 진행도 2단계마다 응대해야 하는 손님이 한 명씩 증가합니다.",
+        "description": "손님 한 명당 1000원의 급여를 받습니다.\n거스름돈 계산 실수 또는 카드 결제 실패 시 300원이 차감됩니다.\n스토리 진행도 4단계마다 손님이 한 명씩 증가하며 최대 5명입니다.",
         "highlight": [
             (1500, 30, 380, 110)
         ]
@@ -95,10 +97,18 @@ define wash_mirror_tutorial_data = [
     {"title": "난이도와 보상", "description": "스트레스가 높거나 피로가 쌓일수록 원이 많아집니다.\n완료하면 청결도 +10, 스트레스 -5, 행동 횟수 1회 소모됩니다.", "highlight": [(30,25,345,145)]}
 ]
 
-define shop_tutorial_data = [{'title': '편의점 이용 안내', 'description': '아르바이트로 번 돈으로 육성에 도움이 되는 상품을 구매하세요.', 'highlight': [(25, 25, 430, 120)]}, {'title': '상품의 종류', 'description': '소모품은 사용하면 사라지고, 영구 장비는 장착 중 효과가 적용됩니다.\n스토리 아이템은 특정 스토리에서 활용할 수 있습니다.', 'highlight': [(520, 228, 980, 38), (520, 495, 980, 38), (520, 762, 980, 38)]}, {'title': '상품 갱신', 'description': '날짜가 바뀐 뒤 방문하면 소모품 2개와 영구 장비 3개의 진열 목록이 갱신됩니다.\n스토리 아이템은 항상 진열됩니다.', 'highlight': [(530, 288, 1000, 174), (530, 558, 1000, 174)]}, {'title': '상품 구매', 'description': '상품을 선택하면 왼쪽에 가격과 효과가 표시됩니다.\n구매하기를 누르고 확인하면 인벤토리에 추가됩니다.', 'highlight': [(25, 205, 390, 730)]}]
+define shop_tutorial_data = [{'title': '편의점 이용 안내', 'description': '아르바이트로 번 돈으로 육성에 도움이 되는 상품을 구매하세요.', 'highlight': [(25, 25, 430, 120)]}, {'title': '상품의 종류', 'description': '소모품은 사용하면 사라지고, 영구 장비는 장착 중 효과가 적용됩니다.\n스토리 아이템은 특정 스토리에서 활용할 수 있습니다.', 'highlight': [(520, 228, 980, 38), (520, 495, 980, 38), (520, 762, 980, 38)]}, {'title': '상품 갱신', 'description': '날짜가 바뀐 뒤 방문하면 소모품 2개와 영구 장비 3개의 진열 목록이 갱신됩니다.\n스토리 아이템은 관련 일정이 공개된 뒤 진열됩니다.', 'highlight': [(530, 288, 1000, 174), (530, 558, 1000, 174)]}, {'title': '상품 구매', 'description': '상품을 선택하면 왼쪽에 가격과 효과가 표시됩니다.\n구매하기를 누르고 확인하면 인벤토리에 추가됩니다.', 'highlight': [(25, 205, 390, 730)]}]
 define inventory_tutorial_data = [{'title': '인벤토리 이용 안내', 'description': '구매한 상품을 확인하고 사용할 수 있습니다.\n상단 버튼으로 상품 종류를 변경하세요.', 'highlight': [(715, 160, 1080, 65)]}, {'title': '소모품 사용', 'description': '사용 버튼을 누르면 효과가 적용되고 보유 수량이 줄어듭니다.\n프로틴과 이온음료의 운동 효과는 당일에만 유지됩니다.', 'highlight': [(715, 245, 1050, 145)]}, {'title': '장비 장착 및 해제', 'description': '각 슬롯에는 장비 하나만 장착할 수 있습니다.\n다른 장비를 장착하려면 기존 장비를 먼저 해제하세요.', 'highlight': [(60, 135, 600, 690), (715, 245, 1050, 145)]}, {'title': '오늘의 효과', 'description': '왼쪽 하단에서 프로틴과 이온음료의 당일 효과를 확인하세요.\n날짜가 바뀌면 해당 효과는 사라집니다.', 'highlight': [(85, 830, 550, 155)]}]
 
-define tutorial_data = {"work": work_tutorial_data, 'exercise': exercise_tutorial_data, 'exercise_sprint': exercise_sprint_tutorial_data, 'exercise_slide': exercise_slide_tutorial_data, 'wash': wash_tutorial_data, 'wash_mirror': wash_mirror_tutorial_data, 'shop': shop_tutorial_data, 'inventory': inventory_tutorial_data}
+define ai_tutorial_data = [
+    {"title": "AI 비서 아이", "description": "일정과 현재 상태를 확인하거나 인간관계에 관한 조언을 받을 수 있습니다.\n대화 자체는 날짜나 컨디션을 소모하지 않습니다.", "highlight": []},
+    {"title": "AI의 조언", "description": "관계 분석과 행동 조언을 반복해서 요청하면 AI 의존도가 증가합니다.\n일정 및 상태 확인은 의존도에 영향을 주지 않습니다.", "highlight": []},
+    {"title": "판단은 스스로", "description": "AI에 지나치게 의존하면 스토리와 엔딩이 달라질 수 있습니다.\n조언은 참고하되 중요한 판단은 직접 내려 보세요.", "highlight": []}
+]
+
+define house_tutorial_data = [{'title': '집에서 보내는 시간', 'description': '50일 동안 일정을 준비하고 스토리를 진행하세요.', 'highlight': []}, {'title': '현재 상태', 'description': '청결, 근육, 스트레스, 컨디션을 확인하세요. 일정마다 필요한 조건이 다릅니다.', 'highlight': []}, {'title': '아르바이트와 편의점', 'description': '아르바이트로 돈을 벌고 편의점에서 육성 및 스토리 아이템을 구매하세요.', 'highlight': []}, {'title': '인벤토리', 'description': '소모품은 사용하고 장비는 장착하세요. 같은 슬롯에는 장비 하나만 장착할 수 있습니다.', 'highlight': []}, {'title': '취침과 날짜', 'description': '취침하면 하루가 지나고 컨디션이 회복됩니다. 청결은 감소하고 스트레스도 줄어듭니다.', 'highlight': []}, {'title': '스토리 진행', 'description': '다음 일정의 조건을 충족하면 스토리를 진행할 수 있습니다. 남은 자유 날짜는 건너뜁니다.', 'highlight': []}, {'title': '일정 도달과 휴식', 'description': '일정에 도달하면 날짜가 고정됩니다. 휴식으로 컨디션과 스트레스를 회복하고 운동과 화장실을 다시 이용할 수 있습니다. 아르바이트는 할 수 없습니다.', 'highlight': []}, {'title': 'AI 비서', 'description': '아이에게 일정과 상태를 물어볼 수 있습니다. 관계 분석과 판단을 맡기는 행동은 스토리에 영향을 줄 수 있습니다.', 'highlight': []}]
+
+define tutorial_data = {"house": house_tutorial_data, "work": work_tutorial_data, 'exercise': exercise_tutorial_data, 'exercise_sprint': exercise_sprint_tutorial_data, 'exercise_slide': exercise_slide_tutorial_data, 'wash': wash_tutorial_data, 'wash_mirror': wash_mirror_tutorial_data, 'shop': shop_tutorial_data, 'inventory': inventory_tutorial_data, 'ai': ai_tutorial_data}
 
 # ======================================================================================================================================================
 # ======================================================================================================================================================
@@ -158,10 +168,13 @@ style tutorial_button_text:
 # ======================================================================================================================================================
 
 screen tutorial(tutorial_type):
+    key "rollback" action NullAction()
     modal True
     zorder 90
     default step = 0
     $ pages = tutorial_data[tutorial_type]
+    if v2_short and tutorial_type == "house":
+        $ pages = booth_help
     $ page = pages[step]
 
     # 미니게임별 미리보기 화면

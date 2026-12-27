@@ -8,6 +8,9 @@ init python:
             return
 
         if kind == "work":
+            if v2_due():
+                error_notify("오늘은 스토리 준비에 집중하자.")
+                return
             if last_work_day == day:
                 error_notify("오늘의 아르바이트는 끝났다.")
                 return
@@ -62,12 +65,6 @@ init python:
         elif kind == "inventory":
             renpy.show_screen("inventory")
 
-        elif kind == "story":
-            story += 1
-            day += 1
-            last_story_day = day
-            face = max(0, face - 20)
-            condition = max(0, condition - 50)
 
     def close_house_transition():
         renpy.hide_screen("house_transition")
@@ -75,17 +72,26 @@ init python:
     def apply_house_sleep():
         global day, condition, face, stress
 
-        day += 1
+        global last_exercise_day, last_wash_day
+        recovery = v2_due()
+        if recovery:
+            last_exercise_day = 0
+            last_wash_day = 0
+        else:
+            day = min(max_day, day + 1)
         condition = 100
 
         pillow = inventory_is_equipped("pillow")
 
-        face = max(0, face - (2 if pillow else 10))
+        if not recovery:
+            face = max(0, face - (2 if pillow or v2_short else 10))
         stress = max(0, stress - (13 if pillow else 10))
 
-    def finish_house_sleep():
+    def finish_house_sleep(recovery=False):
         renpy.hide_screen("house_transition")
         restart_house_bgm()
+        if recovery:
+            renpy.notify("회복 완료: 컨디션 100 / 스트레스 감소 / 날짜 유지")
 
 # ======================================================================================================================================================
 # 화면 전환 애니메이션
@@ -117,9 +123,11 @@ transform house_day_fade:
 # ======================================================================================================================================================
 
 screen house_transition(kind):
+    key "rollback" action NullAction()
     modal True
     zorder 200
 
+    default recovery = kind == "sleep" and v2_due()
     default sleep_applied = False
     default activity_applied = False
 
@@ -133,13 +141,17 @@ screen house_transition(kind):
             ]
 
         if sleep_applied:
-            text "DAY [day]":
+            text ("휴식 완료" if recovery else "DAY %d" % day):
                 align (0.5, 0.5)
                 size 76
                 color "#FFFFFF"
                 at house_day_fade
 
-        timer 1.9 action Function(finish_house_sleep)
+        timer 1.9 action Function(finish_house_sleep, recovery)
+
+    elif kind == "story":
+        add Solid("#000000") at house_activity_fade
+        timer 0.65 action [Hide("house_transition"), Return("story")]
 
     else:
         add Solid("#000000") at house_activity_fade
@@ -151,3 +163,21 @@ screen house_transition(kind):
             ]
 
         timer 0.9 action Function(close_house_transition)
+
+
+screen house_recovery_confirm():
+    key "rollback" action NullAction()
+    modal True
+    zorder 180
+    add Solid("#000000A0")
+    key "game_menu" action Hide("house_recovery_confirm")
+    frame:
+        style "house_panel"
+        align (.5, .5)
+        xsize 900
+        vbox:
+            spacing 24
+            text "휴식하기" size 40 color "#B5C9ED"
+            text "예정된 일정에 도달했습니다. 휴식해도 날짜는 바뀌지 않습니다.\n컨디션은 100으로 회복되고 스트레스가 감소합니다.\n운동과 화장실을 다시 이용할 수 있습니다." size 28
+            textbutton "휴식" style "house_button" action [Hide("house_recovery_confirm"), Function(request_house_activity, "sleep")]
+            textbutton "취소" style "house_button" action Hide("house_recovery_confirm")
