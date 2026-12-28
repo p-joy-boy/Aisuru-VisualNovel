@@ -7,6 +7,7 @@ default v2_festival_prep = "none"
 default v2_a = 0
 default v2_b = 0
 default v2_dependency = 0
+default v2_short = False
 default v2_focus = "A"
 default v2_movie = "A"
 default v2_final = "none"
@@ -99,6 +100,12 @@ define v2_schedule = [(1, '첫 등교', 'normal', ['v2_intro', 'v2_c1', 'v2_a7',
 define v2_requirements = {'normal': (40, 50, 0, 80), 'movie': (60, 50, 0, 80), 'sports': (40, 70, 15, 80), 'birthday': (60, 50, 0, 80), 'pool': (60, 70, 25, 80), 'trip': (50, 70, 25, 80), 'festival': (60, 50, 0, 70), 'park': (70, 70, 0, 60)}
 
 init python:
+    def aisuru_score():
+        return v2_dependency
+
+    def aisuru_calendar():
+        return v2_schedule
+
     def v2_next():
         if v2_schedule_pos < len(aisuru_calendar()):
             return aisuru_calendar()[v2_schedule_pos]
