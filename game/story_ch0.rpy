@@ -13,7 +13,7 @@ label v2_intro:
     scene bg M_house_room
     with hpunch
     M "{cps=27.5}꿈이었나...{/cps}"
-    AI "{cps=33.5}마세 센토님. 좋은 아침입니다.{/cps}"
+    AI "{cps=33.5}[aisuru_player_full_name()!q]님. 좋은 아침입니다.{/cps}"
     M "{cps=27.5}그래... 지금 몇 시지?{/cps}"
     AI "{cps=33.5}오전 7시 30분입니다.{/cps}"
     AI "{cps=33.5}8시까지 등교인데... 뭘 꾸물거리세요? 지금 일어나야 됩니다.{/cps}"

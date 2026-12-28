@@ -149,7 +149,7 @@ screen v2_story_block():
         xsize 1000
         vbox:
             spacing 18
-            text "센토: 슬슬 나가볼까..." size 30
+            text "[player_given_name!q]: 슬슬 나가볼까..." size 30
             if face < v2_requirements[v2_next()[2]][0]:
                 text "아이: 외출 전에 세안이나 샤워를 권장합니다." size 27
             if condition < v2_requirements[v2_next()[2]][1]:
@@ -160,7 +160,7 @@ screen v2_story_block():
                 text "아이: 잠시 쉬면서 스트레스를 줄이는 것이 좋겠습니다." size 27
             for reason in v2_block_reasons:
                 text reason size 27 color "#E6B5CF"
-            text "센토: ...조금만 더 준비하고 가자." size 28
+            text "[player_given_name!q]: ...조금만 더 준비하고 가자." size 28
             textbutton "확인":
                 style "house_button"
                 action Hide("v2_story_block")

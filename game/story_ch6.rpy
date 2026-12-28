@@ -22,7 +22,7 @@ label v2_c31:
     $ story_fx("message")
     # 문자 알림음
     # 노조미의 문자 수신 화면
-    B "{cps=30}센토~ 아직 안 자지?!{/cps}"
+    B "{cps=30}[player_given_name!q]~ 아직 안 자지?!{/cps}"
     M "{cps=27.5}아니... 하필 지금?!{/cps}"
     AI "{cps=33.5}두 사람으로부터 동시에 연락이 도착했습니다.{/cps}"
     M "{cps=27.5}나도 알아!!{/cps}"
@@ -47,12 +47,12 @@ label v2_c31_a:
     # [C31-A] 코코네와 전화
     # 전화 연결음
     M "{cps=27.5}여... 여보세요?{/cps}"
-    A "{cps=24}센토 씨~? 아직 안 주무셨나요?{/cps}"
+    A "{cps=24}[player_given_name!q] 씨~? 아직 안 주무셨나요?{/cps}"
     M "{cps=27.5}응! 아직 안 잤어.{/cps}"
     A "{cps=24}후훗~ 다행이네요.{/cps}"
     A "{cps=24}혹시 방해한 건 아닌가 싶어서요.{/cps}"
     M "{cps=27.5}아니야! 괜찮아!{/cps}"
-    A "{cps=24}그냥... 오늘따라 센토 씨와 이야기하고 싶었거든요.{/cps}"
+    A "{cps=24}그냥... 오늘따라 [player_given_name!q] 씨와 이야기하고 싶었거든요.{/cps}"
     M "{cps=27.5}...!!!{/cps}"
     "{cps=21}뭐... 뭐라고?!{/cps}"
     "{cps=21}이럴 때는 뭐라고 대답해야 하지?!{/cps}"
@@ -61,13 +61,13 @@ label v2_c31_a:
     # 추천 답변 UI
     M "{cps=27.5}나도 네 목소리를 들으니까 하루의 피로가 사라지는 것 같아.{/cps}"
     A "{cps=24}...!{/cps}"
-    A "{cps=24}세... 센토 씨도 참...{/cps}"
+    A "{cps=24}[aisuru_name_stutter()!q]... [player_given_name!q] 씨도 참...{/cps}"
     A "{cps=24}후훗~ 그렇게 말씀해주시니 기쁘네요.{/cps}"
     "{cps=21}오오... 효과가 상당한데?!{/cps}"
     # 시간이 흐르는 연출
     A "{cps=24}어머! 벌써 시간이 이렇게 됐네요.{/cps}"
     M "{cps=27.5}그러게. 시간이 참 빠르다.{/cps}"
-    A "{cps=24}그럼 좋은 꿈 꾸세요, 센토 씨.{/cps}"
+    A "{cps=24}그럼 좋은 꿈 꾸세요, [player_given_name!q] 씨.{/cps}"
     M "{cps=27.5}응! 코코네도 잘 자!{/cps}"
     # 전화 종료음
     "{cps=21}통화가 끝났음에도 한동안 휴대전화를 내려놓지 못했다.{/cps}"
@@ -139,21 +139,32 @@ label v2_a19:
     with dissolve
     # 교무실에서 나오는 코코네
     "선생님" "{cps=25}그럼 이번에도 마시로 학생만 믿고 있을게!{/cps}"
+    hide A_smiling
+    hide v2_a
+    show kokone uniform normal at kokone_left
     A "{cps=24}네! 열심히 하겠습니다.{/cps}"
     # 교무실 문 닫히는 소리
     $ story_fx("door")
+    show kokone uniform normal at kokone_left
     A "{cps=20}하아...{/cps}"
     M "{cps=27.5}코코네?{/cps}"
-    A "{cps=24}앗! 센토 씨!{/cps}"
+    show kokone uniform normal at kokone_left
+    A "{cps=24}앗! [player_given_name!q] 씨!{/cps}"
     M "{cps=27.5}무슨 일이야?{/cps}"
+    show kokone uniform normal at kokone_left
     A "{cps=24}이번 학교 행사에서도 대표를 맡아달라고 하시네요.{/cps}"
     M "{cps=27.5}오오~ 역시 코코네!{/cps}"
+    show kokone uniform happy at kokone_left
     A "{cps=24}후훗... 그러게요.{/cps}"
     # 코코네가 힘없이 웃음
     M "{cps=27.5}별로 기뻐보이지는 않는데...?{/cps}"
+    show kokone uniform happy at kokone_left
     A "{cps=24}사실은...{/cps}"
+    show kokone uniform happy at kokone_left
     A "{cps=24}이번에는 조금 쉬고 싶었거든요.{/cps}"
+    show kokone uniform happy at kokone_left
     A "{cps=24}그런데 다들 저를 믿고 계신다고 하시니까...{/cps}"
+    show kokone uniform happy at kokone_left
     A "{cps=24}차마 거절하지 못하겠더라고요.{/cps}"
     # AI 추천 답변 표시
     menu:
@@ -163,23 +174,32 @@ label v2_a19:
             $ renpy.block_rollback()
             if aisuru_score() < 20:
                 M "{cps=27.5}쉬고 싶으면 쉬어도 되잖아. 네가 원하는 게 중요하지.{/cps}"
+                show kokone uniform happy at kokone_left
                 A "{cps=24}...후훗. 조금 더 생각해 볼게요.{/cps}"
                 M "{cps=27.5}응! 너무 무리하지 마!{/cps}"
             else:
                 M "{cps=27.5}타인의 기대보다 자신의 의사를 우선하는 것이 중요하다고 생각해.{/cps}"
+                show kokone uniform happy at kokone_left
                 A "{cps=24}네...?{/cps}"
                 M "{cps=27.5}지속적으로 타인의 기대를 충족하려는 행동은 심리적인 부담으로 이어질 수 있으니까.{/cps}"
                 M "{cps=27.5}코코네 자신의 행복을 우선했으면 좋겠어.{/cps}"
+                show kokone uniform happy at kokone_left
                 A "{cps=24}...{/cps}"
+                show kokone uniform happy at kokone_left
                 A "{cps=24}후훗~ 맞는 말씀이네요.{/cps}"
+                show kokone uniform happy at kokone_left
                 A "{cps=24}그렇게 말씀해주셔서 감사해요.{/cps}"
                 M "{cps=27.5}그럼~ 당연하지!{/cps}"
-                A "{cps=24}그런데 센토 씨...{/cps}"
+                show kokone uniform happy at kokone_left
+                A "{cps=24}그런데 [player_given_name!q] 씨...{/cps}"
                 M "{cps=27.5}응?{/cps}"
+                show kokone uniform happy at kokone_left
                 A "{cps=24}오늘따라 말씀하시는게 조금 딱딱하시네요?{/cps}"
                 M "{cps=27.5}으엑? 그래?{/cps}"
+                show kokone uniform happy at kokone_left
                 A "{cps=24}후훗~ 그냥 기분 탓인가 봐요.{/cps}"
                 # 코코네가 미소 지음
+                show kokone uniform happy at kokone_left
                 A "{cps=24}아무튼 조금 더 생각해 볼게요!{/cps}"
                 M "{cps=27.5}응! 너무 무리하지 마!{/cps}"
                 "{cps=21}내 말투가 딱딱하다고...?{/cps}"
@@ -188,6 +208,7 @@ label v2_a19:
             $ renpy.block_rollback()
             M "{cps=27.5}그렇구나... 많이 힘들겠다.{/cps}"
             M "{cps=27.5}그래도 너무 무리하지는 마!{/cps}"
+            show kokone uniform happy at kokone_left
             A "{cps=24}네... 감사합니다.{/cps}"
             # 센토가 자리를 떠남
     $ story_clear_fx()
@@ -203,29 +224,29 @@ label v2_b19:
     with dissolve
     # 두 사람의 발걸음 소리
     show nozomi uniform smile at nozomi_center
-    B "{cps=30}있잖아~ 센토.{/cps}"
+    B "{cps=30}있잖아~ [player_given_name!q].{/cps}"
     M "{cps=27.5}응?{/cps}"
     show nozomi uniform normal at nozomi_center
     B "{cps=30}우리가 알고 지낸지 얼마나 됐지?{/cps}"
     M "{cps=27.5}글쎄... 엄청 오래됐지?{/cps}"
     show nozomi uniform smile at nozomi_center
     B "{cps=30}뭐야~ 그게 뭐야!{/cps}"
-    show nozomi uniform normal at nozomi_center
+    show nozomi uniform tease at nozomi_center
     B "{cps=30}몇 년인지 정확히 기억도 못해?!{/cps}"
     M "{cps=27.5}아하하하...{/cps}"
     # 노조미가 볼을 부풀림
     show nozomi uniform annoyed at nozomi_center
     B "{cps=30}흥!{/cps}"
     # 잠시 정적
-    show nozomi uniform normal at nozomi_center
+    show nozomi uniform worried at nozomi_center
     B "{cps=30}근데 가끔 그런 생각이 들어.{/cps}"
     M "{cps=27.5}무슨 생각?{/cps}"
-    show nozomi uniform normal at nozomi_center
+    show nozomi uniform sad at nozomi_center
     B "{cps=30}너한테 나는 그냥 항상 옆에 있는 사람인가 싶어서.{/cps}"
     M "{cps=27.5}응...?{/cps}"
-    show nozomi uniform normal at nozomi_center
+    show nozomi uniform sad at nozomi_center
     B "{cps=30}오랫동안 알고 지냈으니까...{/cps}"
-    show nozomi uniform normal at nozomi_center
+    show nozomi uniform sad at nozomi_center
     B "{cps=30}내가 옆에 있는게 너무 당연해진 건 아닐까?{/cps}"
     # 노조미가 시선을 내림
     # AI 추천 답변 표시
@@ -236,34 +257,34 @@ label v2_b19:
             $ renpy.block_rollback()
             if aisuru_score() < 20:
                 M "{cps=27.5}당연하게 생각한 적도 있었던 것 같아. 미안. 앞으로는 더 신경 쓸게.{/cps}"
-                show nozomi uniform happy at nozomi_center
+                show nozomi uniform smile at nozomi_center
                 B "{cps=30}...히히. 고마워.{/cps}"
             else:
                 M "{cps=27.5}오랜 관계일수록 서로의 소중함을 잊지 않는 것이 중요해.{/cps}"
-                show nozomi uniform normal at nozomi_center
+                show nozomi uniform question at nozomi_center
                 B "{cps=30}...응?{/cps}"
                 M "{cps=27.5}앞으로도 우리의 관계를 당연하게 여기지 않고 지속적으로 노력할게.{/cps}"
-                show nozomi uniform normal at nozomi_center
+                show nozomi uniform question at nozomi_center
                 B "{cps=30}...{/cps}"
-                show nozomi uniform normal at nozomi_center
+                show nozomi uniform happy at nozomi_center
                 B "{cps=30}푸흡!!{/cps}"
                 M "{cps=27.5}뭐... 뭐야?!{/cps}"
                 show nozomi uniform happy at nozomi_center
                 B "{cps=30}푸하하하하!! 너 무슨 교과서 읽어?!{/cps}"
                 M "{cps=27.5}아니거든?!{/cps}"
-                show nozomi uniform smile at nozomi_center
+                show nozomi uniform tease at nozomi_center
                 B "{cps=30}지속적으로 노력하겠습니다~{/cps}"
-                show nozomi uniform normal at nozomi_center
+                show nozomi uniform smile at nozomi_center
                 B "{cps=30}아하하하하!!{/cps}"
                 M "{cps=27.5}아 진짜!!{/cps}"
                 # 노조미가 웃음을 멈추고 센토를 바라봄
                 show nozomi uniform smile at nozomi_center
                 B "{cps=30}그래도... 고마워.{/cps}"
-                show nozomi uniform normal at nozomi_center
+                show nozomi uniform smile at nozomi_center
                 B "{cps=20}그렇게 생각해줘서.{/cps}"
                 M "{cps=27.5}응...{/cps}"
                 # 노조미가 다시 앞을 바라봄
-                show nozomi uniform normal at nozomi_center
+                show nozomi uniform sad at nozomi_center
                 B "{cps=20}근데 진짜 이상하네...{/cps}"
                 M "{cps=27.5}뭐가?{/cps}"
                 show nozomi uniform smile at nozomi_center
@@ -274,7 +295,7 @@ label v2_b19:
             $ renpy.block_rollback()
             M "{cps=27.5}에이~ 별생각을 다하네.{/cps}"
             M "{cps=27.5}그럼 내일 봐!{/cps}"
-            show nozomi uniform normal at nozomi_center
+            show nozomi uniform sad at nozomi_center
             B "{cps=30}아... 응! 내일 봐.{/cps}"
             # 노조미가 힘없이 손을 흔듦
     $ story_clear_fx()
@@ -289,21 +310,26 @@ label v2_c21:
     scene bg bright_classroom
     with dissolve
     # 코코네와 노조미가 대화 중
-    show nozomi uniform normal at nozomi_right
-    B "{cps=30}어! 센토다!{/cps}"
+    show nozomi uniform smile at nozomi_right
+    B "{cps=30}어! [aisuru_name_with('다', '이다')!q]!{/cps}"
     M "{cps=27.5}응? 둘이 무슨 이야기 하고 있었어?{/cps}"
+    hide A_smiling
+    hide v2_a
+    show kokone uniform happy at kokone_left
     A "{cps=24}후훗~ 별 이야기는 아니에요.{/cps}"
-    show nozomi uniform normal at nozomi_right
+    show nozomi uniform smile at nozomi_right
     B "{cps=30}너 요즘 말을 엄청 예쁘게 하잖아?{/cps}"
     M "{cps=27.5}으엑? 내가?{/cps}"
     show nozomi uniform normal at nozomi_right
     B "{cps=30}저번에도 막... 뭐였더라?{/cps}"
-    show nozomi uniform normal at nozomi_right
+    show nozomi uniform tease at nozomi_right
     B "{cps=30}너랑 이야기하면 하루의 피로가 사라지는 것 같다고!{/cps}"
+    show kokone uniform happy at kokone_left
     A "{cps=24}...네?{/cps}"
     show nozomi uniform normal at nozomi_right
     B "{cps=30}응?{/cps}"
-    A "{cps=24}센토 씨께서 저에게도 그렇게 말씀하셨는데...{/cps}"
+    show kokone uniform happy at kokone_left
+    A "{cps=24}[player_given_name!q] 씨께서 저에게도 그렇게 말씀하셨는데...{/cps}"
     M "{cps=27.5}...{/cps}"
     $ story_stop(fade=0.2)
     pause 0.8
@@ -312,9 +338,10 @@ label v2_c21:
     # 1.5초 정적
     "{cps=21}아.{/cps}"
     "{cps=21}망했다.{/cps}"
-    show nozomi uniform normal at nozomi_right
+    show nozomi uniform annoyed at nozomi_right
     B "{cps=30}뭐야? 둘한테 똑같은 말을 한거야?{/cps}"
-    A "{cps=24}센토 씨...?{/cps}"
+    show kokone uniform happy at kokone_left
+    A "{cps=24}[player_given_name!q] 씨...?{/cps}"
     M "{cps=27.5}아... 아니! 그게 아니라...{/cps}"
     "{cps=21}으아아아!! 어떡하지?!{/cps}"
     menu:
@@ -333,18 +360,24 @@ label v2_c21:
 
 label v2_c21_a:
     M "{cps=27.5}코코네! 정말 그렇게 생각해서 한 말이야!{/cps}"
+    hide A_smiling
+    hide v2_a
+    show kokone uniform normal at kokone_left
     A "{cps=24}...{/cps}"
     M "{cps=27.5}그냥 표현이 우연히 겹친 것 뿐이라고 해야하나...{/cps}"
+    show kokone uniform normal at kokone_left
     A "{cps=24}아아... 그러시군요.{/cps}"
     # 코코네가 어색하게 웃음
+    show kokone uniform happy at kokone_left
     A "{cps=24}후훗~ 제가 괜한 오해를 했네요.{/cps}"
     show nozomi uniform normal at nozomi_right
     B "{cps=30}흐음... 그래?{/cps}"
     # 노조미가 의심스러운 표정
-    show nozomi uniform normal at nozomi_right
+    show nozomi uniform sad at nozomi_right
     B "{cps=30}뭐... 알았어.{/cps}"
     hide nozomi
     # 노조미가 자리를 떠남
+    show kokone uniform happy at kokone_left
     A "{cps=24}저는 괜찮으니까 너무 신경쓰지 마세요.{/cps}"
     M "{cps=27.5}으응... 미안해.{/cps}"
     # 코코네가 자리를 떠남
@@ -356,27 +389,30 @@ label v2_c21_a:
 
 label v2_c21_b:
     M "{cps=27.5}아니 노조미! 너랑 이야기하면 기분 좋아지는건 진짜잖아!{/cps}"
-    show nozomi uniform normal at nozomi_right
+    show nozomi uniform annoyed at nozomi_right
     B "{cps=30}그럼 마시로 상한테도 똑같이 말한건 뭔데?{/cps}"
     M "{cps=27.5}그건... 으음...{/cps}"
     M "{cps=27.5}그냥 우연히 말이 겹친거야!{/cps}"
-    show nozomi uniform normal at nozomi_right
+    show nozomi uniform sad at nozomi_right
     B "{cps=30}...{/cps}"
     show nozomi uniform smile at nozomi_right
     B "{cps=30}뭐~ 그렇다면야.{/cps}"
+    hide A_smiling
+    hide v2_a
+    show kokone uniform normal at kokone_left
     A "{cps=24}아... 저는 잠시 교무실에 다녀올게요.{/cps}"
     M "{cps=27.5}응? 아... 응!{/cps}"
     # 코코네가 자리를 떠남
-    show nozomi uniform normal at nozomi_right
-    B "{cps=30}센토.{/cps}"
+    show nozomi uniform sad at nozomi_right
+    B "{cps=30}[player_given_name!q].{/cps}"
     M "{cps=27.5}응?{/cps}"
-    show nozomi uniform normal at nozomi_right
+    show nozomi uniform sad at nozomi_right
     B "{cps=30}다음부터는 그냥 평소처럼 말해도 돼.{/cps}"
     M "{cps=27.5}뭐?{/cps}"
     show nozomi uniform smile at nozomi_right
     B "{cps=30}그냥 그렇다고~{/cps}"
     # 노조미가 애써 웃음
-    show nozomi uniform smile at nozomi_right
+    show nozomi uniform worried at nozomi_right
     B "{cps=30}나도 갈게! 이따 봐!{/cps}"
     hide nozomi
     "{cps=21}노조미의 뒷모습을 바라본다.{/cps}"
@@ -413,13 +449,17 @@ label v2_c26:
     else:
         M "{cps=27.5}아이? ...아이. 대답 좀 해 봐.{/cps}"
         "{cps=21}화면에서 눈을 떼기가 어려웠다.{/cps}"
-    A "{cps=24}센토 씨~!{/cps}"
+    hide A_smiling
+    hide v2_a
+    show kokone uniform normal at kokone_left
+    A "{cps=24}[player_given_name!q] 씨~!{/cps}"
     show nozomi uniform smile at nozomi_right
-    B "{cps=30}어이~ 센토!!{/cps}"
+    B "{cps=30}어이~ [player_given_name!q]!!{/cps}"
     # 두 히로인 등장
     M "{cps=27.5}아... 좋은 아침!{/cps}"
+    show kokone uniform normal at kokone_left
     A "{cps=24}좋은 아침이에요!{/cps}"
-    show nozomi uniform normal at nozomi_right
+    show nozomi uniform worried at nozomi_right
     B "{cps=30}뭐야? 아침부터 표정이 왜 그래?{/cps}"
     M "{cps=27.5}아니야! 아무것도 아니야!{/cps}"
     menu:
@@ -438,13 +478,19 @@ label v2_c26:
 
 label v2_c26_a:
     # 코코네와 단둘이 걷는 등굣길
+    hide A_smiling
+    hide v2_a
+    show kokone uniform normal at kokone_left
     A "{cps=24}요즘 날씨가 정말 추워졌네요.{/cps}"
     M "{cps=27.5}그러게...{/cps}"
+    show kokone uniform normal at kokone_left
     A "{cps=24}이제 곧 크리스마스잖아요?{/cps}"
     M "{cps=27.5}응... 그렇지.{/cps}"
-    A "{cps=24}센토 씨는 크리스마스에 하고 싶으신 일이 있나요?{/cps}"
+    show kokone uniform normal at kokone_left
+    A "{cps=24}[player_given_name!q] 씨는 크리스마스에 하고 싶으신 일이 있나요?{/cps}"
     if aisuru_score() < 20:
         M "{cps=27.5}아직 고민 중이야. 정해지면 알려줄게!{/cps}"
+        show kokone uniform happy at kokone_left
         A "{cps=24}후훗~ 기대하고 있을게요.{/cps}"
         "{cps=21}아이 없이도 대화는 이어졌다. 다만 어제의 일이 조금 신경 쓰였다.{/cps}"
     else:
@@ -453,20 +499,27 @@ label v2_c26_a:
         # 여전히 연결 오류 화면
         "{cps=21}이럴 때 뭐라고 답해야 하지?{/cps}"
         M "{cps=27.5}아마... 뭐... 아직 잘 모르겠네.{/cps}"
+        show kokone uniform happy at kokone_left
         A "{cps=24}그러시군요!{/cps}"
         # 잠시 정적
         # 발걸음 소리
-        A "{cps=24}센토 씨?{/cps}"
+        show kokone uniform happy at kokone_left
+        A "{cps=24}[player_given_name!q] 씨?{/cps}"
         M "{cps=27.5}응?!{/cps}"
+        show kokone uniform happy at kokone_left
         A "{cps=24}오늘 무슨 일 있으세요?{/cps}"
         M "{cps=27.5}아니! 전혀!{/cps}"
+        show kokone uniform happy at kokone_left
         A "{cps=24}아까부터 계속 휴대전화만 보고 계시길래요...{/cps}"
         M "{cps=27.5}아... 미안!{/cps}"
         # 센토가 휴대전화를 주머니에 넣음
+        show kokone uniform angry at kokone_left
         A "{cps=24}후훗~ 괜찮아요.{/cps}"
+        show kokone uniform angry at kokone_left
         A "{cps=24}그런데 조금 걱정되네요.{/cps}"
         M "{cps=27.5}걱정...?{/cps}"
-        A "{cps=24}평소의 센토 씨와는 조금 다른 것 같아서요.{/cps}"
+        show kokone uniform angry at kokone_left
+        A "{cps=24}평소의 [player_given_name!q] 씨와는 조금 다른 것 같아서요.{/cps}"
         M "{cps=27.5}...{/cps}"
         "{cps=21}무슨 말이라도 해야 하는데...{/cps}"
         "{cps=21}머릿속에 떠오르는 말이 없다.{/cps}"
@@ -475,7 +528,10 @@ label v2_c26_a:
     $ story_clear_fx()
     scene bg smp_front_day1
     with dissolve
-    A "{cps=24}그럼 이따 봬요, 센토 씨.{/cps}"
+    hide A_smiling
+    hide v2_a
+    show kokone uniform normal at kokone_left
+    A "{cps=24}그럼 이따 봬요, [player_given_name!q] 씨.{/cps}"
     M "{cps=27.5}응...{/cps}"
     # 코코네 퇴장
     "{cps=21}고작 평범한 대화였을 뿐인데.{/cps}"
@@ -487,17 +543,17 @@ label v2_c26_b:
     # 노조미와 단둘이 걷는 등굣길
     show nozomi uniform smile at nozomi_center
     B "{cps=30}아아아~ 춥다!!{/cps}"
-    show nozomi uniform normal at nozomi_center
+    show nozomi uniform annoyed at nozomi_center
     B "{cps=30}이런 날에도 학교를 가야한다니!!{/cps}"
     M "{cps=27.5}그러게...{/cps}"
-    show nozomi uniform normal at nozomi_center
-    B "{cps=30}센토! 우리 크리스마스때 뭐할까?{/cps}"
+    show nozomi uniform smile at nozomi_center
+    B "{cps=30}[player_given_name!q]! 우리 크리스마스때 뭐할까?{/cps}"
     M "{cps=27.5}크리스마스...?{/cps}"
-    show nozomi uniform normal at nozomi_center
+    show nozomi uniform smile at nozomi_center
     B "{cps=30}응! 이제 얼마 안남았잖아!{/cps}"
     if aisuru_score() < 20:
         M "{cps=27.5}글쎄~ 아직 정한 건 없는데?{/cps}"
-        show nozomi uniform normal at nozomi_center
+        show nozomi uniform smile at nozomi_center
         B "{cps=30}그럼 나중에 같이 생각하자!{/cps}"
         M "{cps=27.5}그래!{/cps}"
         "{cps=21}평소처럼 대화를 이어갔다. 어제의 오해는 아직 마음에 남아 있었다.{/cps}"
@@ -509,19 +565,19 @@ label v2_c26_b:
         M "{cps=27.5}어... 잠깐만.{/cps}"
         # AI 재연결 실패
         show nozomi uniform smile at nozomi_center
-        B "{cps=30}야~ 센토~{/cps}"
+        B "{cps=30}야~ [player_given_name!q]~{/cps}"
         M "{cps=27.5}아! 미안.{/cps}"
-        show nozomi uniform normal at nozomi_center
+        show nozomi uniform sad at nozomi_center
         B "{cps=30}나랑 이야기하는거 재미없어?{/cps}"
         M "{cps=27.5}아니! 그런게 아니라...{/cps}"
-        show nozomi uniform normal at nozomi_center
+        show nozomi uniform serious at nozomi_center
         B "{cps=30}그럼 왜 자꾸 휴대전화만 봐?{/cps}"
         M "{cps=27.5}그게...{/cps}"
         # 노조미가 센토를 바라봄
-        show nozomi uniform normal at nozomi_center
+        show nozomi uniform annoyed at nozomi_center
         B "{cps=30}너 진짜 오늘 이상하다?{/cps}"
         M "{cps=27.5}...{/cps}"
-        show nozomi uniform normal at nozomi_center
+        show nozomi uniform sad at nozomi_center
         B "{cps=30}뭐... 피곤한가 보네.{/cps}"
         # 노조미가 애써 웃음
         show nozomi uniform smile at nozomi_center
@@ -543,21 +599,31 @@ label v2_a20:
     with dissolve
     # 겨울 오후
     # AI 연결 복구 상태
-    A "{cps=24}센토 씨. 잠시 이야기 좀 할 수 있을까요?{/cps}"
+    hide A_smiling
+    hide v2_a
+    show kokone uniform normal at kokone_left
+    A "{cps=24}[player_given_name!q] 씨. 잠시 이야기 좀 할 수 있을까요?{/cps}"
     M "{cps=27.5}응? 물론이지!{/cps}"
     # 코코네가 진지한 표정
-    A "{cps=24}요즘 센토 씨와 이야기하다 보면 가끔 이상한 기분이 들어요.{/cps}"
+    show kokone uniform serious at kokone_left
+    A "{cps=24}요즘 [player_given_name!q] 씨와 이야기하다 보면 가끔 이상한 기분이 들어요.{/cps}"
     M "{cps=27.5}이상한 기분?{/cps}"
+    show kokone uniform serious at kokone_left
     A "{cps=24}분명 저에게 좋은 말씀을 해주시는데...{/cps}"
-    A "{cps=24}어딘가 센토 씨와 이야기하는 것 같지 않을 때가 있거든요.{/cps}"
+    show kokone uniform serious at kokone_left
+    A "{cps=24}어딘가 [player_given_name!q] 씨와 이야기하는 것 같지 않을 때가 있거든요.{/cps}"
     M "{cps=27.5}...{/cps}"
     # AI 추천 답변 표시
     M "{cps=27.5}그건 아마 서로의 의사소통 방식에 차이가 있어서...{/cps}"
+    show kokone uniform serious at kokone_left
     A "{cps=24}아뇨.{/cps}"
     # AI 추천 답변 화면 사라짐
+    show kokone uniform serious at kokone_left
     A "{cps=24}그런 이야기가 아니에요.{/cps}"
-    A "{cps=24}센토 씨는 정말 그렇게 생각하고 계신가요?{/cps}"
+    show kokone uniform serious at kokone_left
+    A "{cps=24}[player_given_name!q] 씨는 정말 그렇게 생각하고 계신가요?{/cps}"
     M "{cps=27.5}...!{/cps}"
+    show kokone uniform serious at kokone_left
     A "{cps=24}저는 그게 궁금한 거예요.{/cps}"
     menu:
         "내 생각을 다시 정리할게.":
@@ -567,17 +633,23 @@ label v2_a20:
             M "{cps=27.5}미안... 잠시만.{/cps}"
             # 휴대전화를 내려놓음
             M "{cps=27.5}나도 내가 무슨 말을 하고 있는지 잘 모르겠어.{/cps}"
+            show kokone uniform serious at kokone_left
             A "{cps=24}...{/cps}"
             M "{cps=27.5}조금만 시간을 줄 수 있을까?{/cps}"
+            show kokone uniform serious at kokone_left
             A "{cps=24}네. 물론이에요.{/cps}"
             # 코코네가 옅게 미소 지음
+            show kokone uniform happy at kokone_left
             A "{cps=24}천천히 생각하셔도 괜찮아요.{/cps}"
+            show kokone uniform happy at kokone_left
             A "{cps=24}저는 기다릴 수 있으니까요.{/cps}"
             M "{cps=27.5}고마워... 코코네.{/cps}"
         "지금은 이야기하기 어렵다.":
             $ renpy.block_rollback()
             M "{cps=27.5}미안. 나 지금 좀 바빠서...{/cps}"
+            show kokone uniform happy at kokone_left
             A "{cps=24}아... 그러시군요.{/cps}"
+            show kokone uniform happy at kokone_left
             A "{cps=24}그럼 다음에 이야기해요.{/cps}"
             # 코코네가 쓸쓸하게 웃음
             M "{cps=27.5}응...{/cps}"
@@ -592,28 +664,28 @@ label v2_b20:
     $ story_clear_fx()
     scene bg go_home
     with dissolve
-    show nozomi uniform normal at nozomi_center
-    B "{cps=30}센토.{/cps}"
+    show nozomi uniform serious at nozomi_center
+    B "{cps=30}[player_given_name!q].{/cps}"
     M "{cps=27.5}응?{/cps}"
-    show nozomi uniform normal at nozomi_center
+    show nozomi uniform serious at nozomi_center
     B "{cps=30}너 요즘 좀 이상해.{/cps}"
     M "{cps=27.5}갑자기 무슨 소리야?{/cps}"
-    show nozomi uniform normal at nozomi_center
+    show nozomi uniform serious at nozomi_center
     B "{cps=30}갑자기가 아니야.{/cps}"
     # 노조미가 걸음을 멈춤
-    show nozomi uniform normal at nozomi_center
+    show nozomi uniform serious at nozomi_center
     B "{cps=30}예전에는 내가 무슨 말을 하면 바로 대답했잖아.{/cps}"
     show nozomi uniform normal at nozomi_center
     B "{cps=30}쓸데없는 소리도 하고, 장난도 치고...{/cps}"
-    show nozomi uniform normal at nozomi_center
+    show nozomi uniform serious at nozomi_center
     B "{cps=30}근데 요즘은 꼭 뭔가 생각해놓은 말을 읽는 것 같아.{/cps}"
     M "{cps=27.5}...{/cps}"
-    show nozomi uniform normal at nozomi_center
+    show nozomi uniform serious at nozomi_center
     B "{cps=30}그리고 자꾸 휴대전화만 보고.{/cps}"
-    show nozomi uniform normal at nozomi_center
+    show nozomi uniform sad at nozomi_center
     B "{cps=30}내가 바로 앞에 있는데도...{/cps}"
     # 노조미가 고개를 숙임
-    show nozomi uniform normal at nozomi_center
+    show nozomi uniform sad at nozomi_center
     B "{cps=20}가끔은 네가 내 이야기를 제대로 듣고 있는지도 모르겠어.{/cps}"
     M "{cps=27.5}노조미...{/cps}"
     menu:
@@ -624,37 +696,38 @@ label v2_b20:
             # 센토가 휴대전화를 주머니에 넣음
             M "{cps=27.5}미안해.{/cps}"
             M "{cps=27.5}계속 이야기해줘. 이번에는 제대로 들을게.{/cps}"
-            show nozomi uniform normal at nozomi_center
+            show nozomi uniform sad at nozomi_center
             B "{cps=30}...{/cps}"
-            show nozomi uniform normal at nozomi_center
+            show nozomi uniform serious at nozomi_center
             B "{cps=30}난 네가 꼭 좋은 말만 해줬으면 하는게 아니야.{/cps}"
             show nozomi uniform normal at nozomi_center
             B "{cps=30}가끔 바보같은 소리를 해도 좋고...{/cps}"
-            show nozomi uniform normal at nozomi_center
+            show nozomi uniform serious at nozomi_center
             B "{cps=30}내가 하는 말에 반대해도 괜찮아.{/cps}"
-            show nozomi uniform normal at nozomi_center
-            B "{cps=20}그냥 내가 알던 센토였으면 좋겠어.{/cps}"
+            show nozomi uniform sad at nozomi_center
+            B "{cps=20}그냥 내가 알던 [aisuru_name_with('였으면', '이었으면')!q] 좋겠어.{/cps}"
             M "{cps=27.5}...{/cps}"
             M "{cps=27.5}응. 알았어.{/cps}"
             # 노조미가 작게 미소 지음
             show nozomi uniform smile at nozomi_center
             B "{cps=30}바보...{/cps}"
-            show nozomi uniform normal at nozomi_center
+            show nozomi uniform smile at nozomi_center
             B "{cps=30}자! 이제 가자. 춥다!{/cps}"
             "{cps=21}다시 걸음을 옮기는 노조미.{/cps}"
             "{cps=21}평소보다 조금 느린 걸음이었다.{/cps}"
         "지금은 이 이야기를 피한다.":
             $ renpy.block_rollback()
             M "{cps=27.5}에이... 너무 깊게 생각하는거 아니야?{/cps}"
-            show nozomi uniform normal at nozomi_center
+            show nozomi uniform sad at nozomi_center
             B "{cps=30}...{/cps}"
-            show nozomi uniform normal at nozomi_center
+            show nozomi uniform sad at nozomi_center
             B "{cps=30}그래. 그런가 보다.{/cps}"
             # 노조미가 시선을 돌림
-            show nozomi uniform normal at nozomi_center
+            show nozomi uniform sad at nozomi_center
             B "{cps=20}나 먼저 갈게.{/cps}"
             M "{cps=27.5}어...? 응...{/cps}"
             # 노조미가 먼저 떠남
+            hide nozomi
             "{cps=21}멀어지는 노조미의 뒷모습.{/cps}"
             "{cps=21}이상하게도 붙잡아야 할 것 같은 기분이 들었다.{/cps}"
     $ story_clear_fx()
@@ -678,7 +751,7 @@ label v2_concern:
     "{cps=21}왜 모든 것이 조금씩 어긋나는 것 같을까?{/cps}"
     M "{cps=27.5}아이.{/cps}"
     # AI 등장
-    AI "{cps=33.5}네. 마세 센토님.{/cps}"
+    AI "{cps=33.5}네. [aisuru_player_full_name()!q]님.{/cps}"
     M "{cps=27.5}내가 뭔가 잘못하고 있는걸까?{/cps}"
     AI "{cps=33.5}어떤 부분을 말씀하시는 것입니까?{/cps}"
     M "{cps=27.5}그냥... 전부 다.{/cps}"
@@ -749,12 +822,16 @@ label v2_c28:
     scene bg smp_hallway23_evening1
     with dissolve
     # 겨울의 흐린 하늘
-    A "{cps=24}센토 씨.{/cps}"
+    hide A_smiling
+    hide v2_a
+    show kokone uniform normal at kokone_left
+    A "{cps=24}[player_given_name!q] 씨.{/cps}"
     show nozomi uniform normal at nozomi_right
-    B "{cps=30}센토.{/cps}"
+    B "{cps=30}[player_given_name!q].{/cps}"
     M "{cps=27.5}응...?{/cps}"
     # 두 사람이 진지한 표정으로 등장
     "{cps=21}평소와는 사뭇 다른 분위기다.{/cps}"
+    show kokone uniform normal at kokone_left
     A "{cps=24}잠시 이야기할 수 있을까요?{/cps}"
     show nozomi uniform normal at nozomi_right
     B "{cps=30}나도 할 말이 있어.{/cps}"
@@ -778,36 +855,52 @@ label v2_c28:
 
 label v2_c28_a:
     # 조용한 학교 정원
-    A "{cps=24}센토 씨께 꼭 여쭤보고 싶은 것이 있어요.{/cps}"
+    hide A_smiling
+    hide v2_a
+    show kokone uniform normal at kokone_left
+    A "{cps=24}[player_given_name!q] 씨께 꼭 여쭤보고 싶은 것이 있어요.{/cps}"
     M "{cps=27.5}응...{/cps}"
+    show kokone uniform normal at kokone_left
     A "{cps=24}지금까지 저에게 해주셨던 말씀들...{/cps}"
-    A "{cps=24}전부 센토 씨의 생각이었나요?{/cps}"
+    show kokone uniform normal at kokone_left
+    A "{cps=24}전부 [player_given_name!q] 씨의 생각이었나요?{/cps}"
     M "{cps=27.5}...{/cps}"
     # 긴 정적
     if aisuru_score() < 20:
         M "{cps=27.5}대부분 내 생각이야. 그날 답장은 아이한테 부탁했어. 미안해.{/cps}"
     else:
         M "{cps=27.5}전부는... 아니야.{/cps}"
+    show kokone uniform normal at kokone_left
     A "{cps=24}그렇군요...{/cps}"
     # 코코네가 시선을 내림
     M "{cps=27.5}좋은 말을 해주고 싶었어.{/cps}"
     M "{cps=27.5}실수해서 실망시키고 싶지도 않았고...{/cps}"
-    A "{cps=24}센토 씨.{/cps}"
+    show kokone uniform normal at kokone_left
+    A "{cps=24}[player_given_name!q] 씨.{/cps}"
     M "{cps=27.5}응?{/cps}"
+    show kokone uniform normal at kokone_left
     A "{cps=24}저는 완벽한 말을 듣고 싶은게 아니에요.{/cps}"
+    show kokone uniform normal at kokone_left
     A "{cps=24}조금 서툴러도, 표현이 부족해도 괜찮아요.{/cps}"
-    A "{cps=24}그게 센토 씨의 진심이라면요.{/cps}"
+    show kokone uniform normal at kokone_left
+    A "{cps=24}그게 [player_given_name!q] 씨의 진심이라면요.{/cps}"
     M "{cps=27.5}...{/cps}"
+    show kokone uniform normal at kokone_left
     A "{cps=24}다른 누군가가 대신 만들어준 말로는...{/cps}"
-    A "{cps=20}센토 씨의 마음을 알 수 없잖아요?{/cps}"
+    show kokone uniform normal at kokone_left
+    A "{cps=20}[player_given_name!q] 씨의 마음을 알 수 없잖아요?{/cps}"
     # 겨울바람 소리
     M "{cps=27.5}미안해.{/cps}"
+    show kokone uniform happy at kokone_left
     A "{cps=24}후훗...{/cps}"
-    A "{cps=24}그 사과는 센토 씨의 진심인가요?{/cps}"
+    show kokone uniform happy at kokone_left
+    A "{cps=24}그 사과는 [player_given_name!q] 씨의 진심인가요?{/cps}"
     M "{cps=27.5}응.{/cps}"
     # 코코네가 옅게 미소 지음
+    show kokone uniform happy at kokone_left
     A "{cps=24}그렇다면 다행이에요.{/cps}"
-    A "{cps=24}다음에는 센토 씨의 이야기를 듣고 싶어요.{/cps}"
+    show kokone uniform happy at kokone_left
+    A "{cps=24}다음에는 [player_given_name!q] 씨의 이야기를 듣고 싶어요.{/cps}"
     M "{cps=27.5}응...{/cps}"
     # 코코네 퇴장
     "{cps=21}완벽한 말이 아닌, 나의 말이라...{/cps}"
@@ -818,55 +911,56 @@ label v2_c28_a:
 label v2_c28_b:
     # 학교 뒤편의 조용한 길
     show nozomi uniform normal at nozomi_right
-    B "{cps=30}야. 센토.{/cps}"
+    B "{cps=30}야. [player_given_name!q].{/cps}"
     M "{cps=27.5}응...{/cps}"
     show nozomi uniform normal at nozomi_right
     B "{cps=30}나 하나만 물어볼게.{/cps}"
-    show nozomi uniform normal at nozomi_right
+    show nozomi uniform serious at nozomi_right
     B "{cps=30}요즘 네가 하는 말들... 정말 네가 생각해서 하는 말이야?{/cps}"
     M "{cps=27.5}...{/cps}"
-    show nozomi uniform normal at nozomi_right
+    show nozomi uniform serious at nozomi_right
     B "{cps=30}솔직하게 말해줘.{/cps}"
     if aisuru_score() < 20:
         M "{cps=27.5}대부분 내 생각이야. 그날 답장은 아이한테 부탁했어. 미안해.{/cps}"
     else:
         M "{cps=27.5}아니... 아이한테 도움을 많이 받았어.{/cps}"
-    show nozomi uniform normal at nozomi_right
+    show nozomi uniform sad at nozomi_right
     B "{cps=30}역시...{/cps}"
     # 노조미가 고개를 숙임
+    show nozomi uniform sad at nozomi_right
     M "{cps=27.5}미안해.{/cps}"
-    show nozomi uniform normal at nozomi_right
+    show nozomi uniform sad at nozomi_right
     B "{cps=30}...{/cps}"
-    show nozomi uniform normal at nozomi_right
+    show nozomi uniform sad at nozomi_right
     B "{cps=30}나 있잖아.{/cps}"
-    show nozomi uniform normal at nozomi_right
+    show nozomi uniform sad at nozomi_right
     B "{cps=30}네가 무슨 말을 하면 그게 네 생각인 줄 알았어.{/cps}"
-    show nozomi uniform normal at nozomi_right
+    show nozomi uniform smile at nozomi_right
     B "{cps=30}그래서 기뻤고...{/cps}"
-    show nozomi uniform happy at nozomi_right
+    show nozomi uniform sad at nozomi_right
     B "{cps=20}그래서 좋았어.{/cps}"
     M "{cps=27.5}노조미...{/cps}"
-    show nozomi uniform normal at nozomi_right
+    show nozomi uniform sad at nozomi_right
     B "{cps=30}근데 그게 네 말이 아니었다면...{/cps}"
-    show nozomi uniform normal at nozomi_right
+    show nozomi uniform sad at nozomi_right
     B "{cps=20}난 대체 누구랑 이야기하고 있었던 걸까?{/cps}"
     # 2초 정적
     M "{cps=27.5}...{/cps}"
-    show nozomi uniform normal at nozomi_right
+    show nozomi uniform serious at nozomi_right
     B "{cps=30}난 그렇게 대단한 말을 듣고 싶은게 아니야.{/cps}"
-    show nozomi uniform normal at nozomi_right
+    show nozomi uniform smile at nozomi_right
     B "{cps=30}그냥 같이 웃고, 장난치고...{/cps}"
-    show nozomi uniform normal at nozomi_right
+    show nozomi uniform sad at nozomi_right
     B "{cps=30}예전처럼 이야기하고 싶었을 뿐인데.{/cps}"
     # 노조미가 힘없이 웃음
     show nozomi uniform smile at nozomi_right
     B "{cps=30}바보야...{/cps}"
     M "{cps=27.5}미안해... 정말로.{/cps}"
-    show nozomi uniform normal at nozomi_right
+    show nozomi uniform smile at nozomi_right
     B "{cps=30}됐어. 사과는 그만해도 돼.{/cps}"
-    show nozomi uniform normal at nozomi_right
+    show nozomi uniform smile at nozomi_right
     B "{cps=30}대신 다음에는 네 생각을 말해줘.{/cps}"
-    show nozomi uniform normal at nozomi_right
+    show nozomi uniform smile at nozomi_right
     B "{cps=30}무슨 말이든 좋으니까.{/cps}"
     M "{cps=27.5}응...{/cps}"
     hide nozomi
@@ -963,7 +1057,7 @@ label v2_c30:
             $ story_clear_fx()
             scene black
             with fade
-        "내 판단으로 결정한다":
+        "내 판단으로 결정한다" if aisuru_score() < 47:
             $ renpy.block_rollback()
             $ v2_delegate = False
             M "{cps=27.5}아니. 괜찮아.{/cps}"
@@ -994,7 +1088,9 @@ label v2_c30_a:
     "{cps=21}함께한 시간이 길어질수록 새로운 모습을 발견할 수 있었다.{/cps}"
     M "{cps=27.5}역시 코코네야.{/cps}"
     # 휴대전화 통화 연결음
-    A "{cps=24}여보세요? 센토 씨?{/cps}"
+    hide A_smiling
+    hide v2_a
+    A "{cps=24}여보세요? [player_given_name!q] 씨?{/cps}"
     M "{cps=27.5}응! 코코네. 혹시 크리스마스때 시간 있어?{/cps}"
     A "{cps=24}크리스마스요?{/cps}"
     M "{cps=27.5}응! 괜찮다면 같이 놀이공원에 가고 싶어서.{/cps}"
@@ -1005,7 +1101,7 @@ label v2_c30_a:
     A "{cps=24}아... 후훗~{/cps}"
     A "{cps=24}좋아요. 함께 가요!{/cps}"
     M "{cps=27.5}정말?!{/cps}"
-    A "{cps=24}네! 기대하고 있을게요, 센토 씨.{/cps}"
+    A "{cps=24}네! 기대하고 있을게요, [player_given_name!q] 씨.{/cps}"
     # 전화 종료음
     M "{cps=27.5}후우...{/cps}"
     "{cps=21}약속을 잡았다.{/cps}"
@@ -1049,6 +1145,8 @@ label v2_c30_both:
     # 단체 문자 대화 화면
     M "{cps=27.5}혹시 둘 다 크리스마스때 시간 있어?{/cps}"
     B "{cps=30}응? 뭐하게?{/cps}"
+    hide A_smiling
+    hide v2_a
     A "{cps=24}저는 괜찮아요!{/cps}"
     M "{cps=27.5}같이 놀이공원에 가고 싶어서!{/cps}"
     B "{cps=30}셋이서?{/cps}"

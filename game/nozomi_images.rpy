@@ -1,132 +1,135 @@
-# Independent PNG sprites; legacy show syntax preserved.
-image nozomi autumn angry = "images/nozomi/casual_normal.png"
-image nozomi autumn annoyed = "images/nozomi/casual_normal.png"
-image nozomi autumn confident = "images/nozomi/casual_normal.png"
-image nozomi autumn cry = "images/nozomi/casual_normal.png"
-image nozomi autumn flustered = "images/nozomi/casual_shy.png"
-image nozomi autumn happy = "images/nozomi/casual_smile.png"
-image nozomi autumn normal = "images/nozomi/casual_normal.png"
-image nozomi autumn question = "images/nozomi/casual_normal.png"
-image nozomi autumn sad = "images/nozomi/casual_normal.png"
-image nozomi autumn serious = "images/nozomi/casual_normal.png"
-image nozomi autumn shy = "images/nozomi/casual_shy.png"
-image nozomi autumn smile = "images/nozomi/casual_smile.png"
-image nozomi autumn surprised = "images/nozomi/casual_normal.png"
-image nozomi autumn tease = "images/nozomi/casual_smile.png"
-image nozomi autumn thinking = "images/nozomi/casual_normal.png"
-image nozomi autumn worried = "images/nozomi/casual_shy.png"
-image nozomi cafe angry = "images/nozomi/cafe_normal.png"
-image nozomi cafe annoyed = "images/nozomi/cafe_normal.png"
-image nozomi cafe confident = "images/nozomi/cafe_normal.png"
-image nozomi cafe cry = "images/nozomi/cafe_normal.png"
-image nozomi cafe flustered = "images/nozomi/cafe_normal.png"
-image nozomi cafe happy = "images/nozomi/cafe_smile.png"
-image nozomi cafe normal = "images/nozomi/cafe_normal.png"
-image nozomi cafe question = "images/nozomi/cafe_normal.png"
-image nozomi cafe sad = "images/nozomi/cafe_normal.png"
-image nozomi cafe serious = "images/nozomi/cafe_normal.png"
-image nozomi cafe shy = "images/nozomi/cafe_normal.png"
-image nozomi cafe smile = "images/nozomi/cafe_smile.png"
-image nozomi cafe surprised = "images/nozomi/cafe_normal.png"
-image nozomi cafe tease = "images/nozomi/cafe_smile.png"
-image nozomi cafe thinking = "images/nozomi/cafe_normal.png"
-image nozomi cafe worried = "images/nozomi/cafe_normal.png"
-image nozomi casual angry = "images/nozomi/casual_normal.png"
-image nozomi casual annoyed = "images/nozomi/casual_normal.png"
-image nozomi casual confident = "images/nozomi/casual_normal.png"
-image nozomi casual cry = "images/nozomi/casual_normal.png"
-image nozomi casual flustered = "images/nozomi/casual_shy.png"
-image nozomi casual happy = "images/nozomi/casual_smile.png"
-image nozomi casual normal = "images/nozomi/casual_normal.png"
-image nozomi casual question = "images/nozomi/casual_normal.png"
-image nozomi casual sad = "images/nozomi/casual_normal.png"
-image nozomi casual serious = "images/nozomi/casual_normal.png"
-image nozomi casual shy = "images/nozomi/casual_shy.png"
-image nozomi casual smile = "images/nozomi/casual_smile.png"
-image nozomi casual surprised = "images/nozomi/casual_normal.png"
-image nozomi casual tease = "images/nozomi/casual_smile.png"
-image nozomi casual thinking = "images/nozomi/casual_normal.png"
-image nozomi casual worried = "images/nozomi/casual_shy.png"
-image nozomi sport angry = "images/nozomi/sport_normal.png"
-image nozomi sport annoyed = "images/nozomi/sport_normal.png"
-image nozomi sport confident = "images/nozomi/sport_confident.png"
-image nozomi sport cry = "images/nozomi/sport_normal.png"
-image nozomi sport flustered = "images/nozomi/sport_surprised.png"
-image nozomi sport happy = "images/nozomi/sport_smile.png"
-image nozomi sport normal = "images/nozomi/sport_normal.png"
-image nozomi sport question = "images/nozomi/sport_surprised.png"
-image nozomi sport sad = "images/nozomi/sport_normal.png"
-image nozomi sport serious = "images/nozomi/sport_normal.png"
-image nozomi sport shy = "images/nozomi/sport_normal.png"
-image nozomi sport smile = "images/nozomi/sport_smile.png"
-image nozomi sport surprised = "images/nozomi/sport_surprised.png"
-image nozomi sport tease = "images/nozomi/sport_confident.png"
-image nozomi sport thinking = "images/nozomi/sport_normal.png"
-image nozomi sport worried = "images/nozomi/sport_normal.png"
-image nozomi summer angry = "images/nozomi/casual_normal.png"
-image nozomi summer annoyed = "images/nozomi/casual_normal.png"
-image nozomi summer confident = "images/nozomi/casual_normal.png"
-image nozomi summer cry = "images/nozomi/casual_normal.png"
-image nozomi summer flustered = "images/nozomi/casual_shy.png"
-image nozomi summer happy = "images/nozomi/casual_smile.png"
-image nozomi summer normal = "images/nozomi/casual_normal.png"
-image nozomi summer question = "images/nozomi/casual_normal.png"
-image nozomi summer sad = "images/nozomi/casual_normal.png"
-image nozomi summer serious = "images/nozomi/casual_normal.png"
-image nozomi summer shy = "images/nozomi/casual_shy.png"
-image nozomi summer smile = "images/nozomi/casual_smile.png"
-image nozomi summer surprised = "images/nozomi/casual_normal.png"
-image nozomi summer tease = "images/nozomi/casual_smile.png"
-image nozomi summer thinking = "images/nozomi/casual_normal.png"
-image nozomi summer worried = "images/nozomi/casual_shy.png"
-image nozomi swim angry = "images/nozomi/swim_shy.png"
-image nozomi swim annoyed = "images/nozomi/swim_shy.png"
-image nozomi swim confident = "images/nozomi/swim_smile.png"
-image nozomi swim cry = "images/nozomi/swim_shy.png"
-image nozomi swim flustered = "images/nozomi/swim_shy.png"
-image nozomi swim happy = "images/nozomi/swim_smile.png"
-image nozomi swim normal = "images/nozomi/swim_smile.png"
-image nozomi swim question = "images/nozomi/swim_surprised.png"
-image nozomi swim sad = "images/nozomi/swim_shy.png"
-image nozomi swim serious = "images/nozomi/swim_shy.png"
-image nozomi swim shy = "images/nozomi/swim_shy.png"
-image nozomi swim smile = "images/nozomi/swim_smile.png"
-image nozomi swim surprised = "images/nozomi/swim_surprised.png"
-image nozomi swim tease = "images/nozomi/swim_smile.png"
-image nozomi swim thinking = "images/nozomi/swim_shy.png"
-image nozomi swim worried = "images/nozomi/swim_shy.png"
-image nozomi uniform angry = "images/nozomi/uniform_angry.png"
-image nozomi uniform annoyed = "images/nozomi/uniform_angry.png"
-image nozomi uniform confident = "images/nozomi/uniform_normal.png"
-image nozomi uniform cry = "images/nozomi/uniform_sad.png"
-image nozomi uniform flustered = "images/nozomi/uniform_shy.png"
-image nozomi uniform happy = "images/nozomi/uniform_happy.png"
-image nozomi uniform normal = "images/nozomi/uniform_normal.png"
-image nozomi uniform question = "images/nozomi/uniform_normal.png"
-image nozomi uniform sad = "images/nozomi/uniform_sad.png"
-image nozomi uniform serious = "images/nozomi/uniform_normal.png"
-image nozomi uniform shy = "images/nozomi/uniform_shy.png"
-image nozomi uniform smile = "images/nozomi/uniform_smile.png"
-image nozomi uniform surprised = "images/nozomi/uniform_normal.png"
-image nozomi uniform tease = "images/nozomi/uniform_tease.png"
-image nozomi uniform thinking = "images/nozomi/uniform_normal.png"
-image nozomi uniform worried = "images/nozomi/uniform_sad.png"
-image nozomi winter angry = "images/nozomi/winter_normal.png"
-image nozomi winter annoyed = "images/nozomi/winter_normal.png"
-image nozomi winter confident = "images/nozomi/winter_normal.png"
-image nozomi winter cry = "images/nozomi/winter_cry.png"
-image nozomi winter flustered = "images/nozomi/winter_shy.png"
-image nozomi winter happy = "images/nozomi/winter_happy.png"
-image nozomi winter normal = "images/nozomi/winter_normal.png"
-image nozomi winter question = "images/nozomi/winter_normal.png"
-image nozomi winter sad = "images/nozomi/winter_sad.png"
-image nozomi winter serious = "images/nozomi/winter_normal.png"
-image nozomi winter shy = "images/nozomi/winter_shy.png"
-image nozomi winter smile = "images/nozomi/winter_smile.png"
-image nozomi winter surprised = "images/nozomi/winter_normal.png"
-image nozomi winter tease = "images/nozomi/winter_smile.png"
-image nozomi winter thinking = "images/nozomi/winter_normal.png"
-image nozomi winter worried = "images/nozomi/winter_sad.png"
+# Aisuru: Nozomi sprite mappings. Original 480x1000 logical canvas; same position transforms.
+# All fallback expressions stay in the same outfit. See change report for limitations.
+image nozomi autumn angry = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_normal_hd.webp", zoom=0.239257812500))
+image nozomi autumn annoyed = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_normal_hd.webp", zoom=0.239257812500))
+image nozomi autumn confident = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_smile_hd.webp", zoom=0.239257812500))
+image nozomi autumn cry = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_normal_hd.webp", zoom=0.239257812500))
+image nozomi autumn flustered = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_shy_hd.webp", zoom=0.239257812500))
+image nozomi autumn happy = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_smile_hd.webp", zoom=0.239257812500))
+image nozomi autumn normal = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_normal_hd.webp", zoom=0.239257812500))
+image nozomi autumn question = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_normal_hd.webp", zoom=0.239257812500))
+image nozomi autumn sad = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_normal_hd.webp", zoom=0.239257812500))
+image nozomi autumn serious = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_normal_hd.webp", zoom=0.239257812500))
+image nozomi autumn shy = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_shy_hd.webp", zoom=0.239257812500))
+image nozomi autumn smile = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_smile_hd.webp", zoom=0.239257812500))
+image nozomi autumn surprised = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_shy_hd.webp", zoom=0.239257812500))
+image nozomi autumn tease = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_smile_hd.webp", zoom=0.239257812500))
+image nozomi autumn thinking = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_normal_hd.webp", zoom=0.239257812500))
+image nozomi autumn worried = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_shy_hd.webp", zoom=0.239257812500))
+image nozomi cafe angry = Composite((480, 1000), (32, 20), Transform("images/nozomi/cafe_normal_hd.png", zoom=0.254810192408))
+image nozomi cafe annoyed = Composite((480, 1000), (32, 20), Transform("images/nozomi/cafe_normal_hd.png", zoom=0.254810192408))
+image nozomi cafe confident = Composite((480, 1000), (32, 20), Transform("images/nozomi/cafe_smile_hd.png", zoom=0.254810192408))
+image nozomi cafe cry = Composite((480, 1000), (32, 20), Transform("images/nozomi/cafe_normal_hd.png", zoom=0.254810192408))
+image nozomi cafe flustered = Composite((480, 1000), (32, 20), Transform("images/nozomi/cafe_normal_hd.png", zoom=0.254810192408))
+image nozomi cafe happy = Composite((480, 1000), (32, 20), Transform("images/nozomi/cafe_smile_hd.png", zoom=0.254810192408))
+image nozomi cafe normal = Composite((480, 1000), (32, 20), Transform("images/nozomi/cafe_normal_hd.png", zoom=0.254810192408))
+image nozomi cafe question = Composite((480, 1000), (32, 20), Transform("images/nozomi/cafe_normal_hd.png", zoom=0.254810192408))
+image nozomi cafe sad = Composite((480, 1000), (32, 20), Transform("images/nozomi/cafe_normal_hd.png", zoom=0.254810192408))
+image nozomi cafe serious = Composite((480, 1000), (32, 20), Transform("images/nozomi/cafe_normal_hd.png", zoom=0.254810192408))
+image nozomi cafe shy = Composite((480, 1000), (32, 20), Transform("images/nozomi/cafe_normal_hd.png", zoom=0.254810192408))
+image nozomi cafe smile = Composite((480, 1000), (32, 20), Transform("images/nozomi/cafe_smile_hd.png", zoom=0.254810192408))
+image nozomi cafe surprised = Composite((480, 1000), (32, 20), Transform("images/nozomi/cafe_normal_hd.png", zoom=0.254810192408))
+image nozomi cafe tease = Composite((480, 1000), (32, 20), Transform("images/nozomi/cafe_smile_hd.png", zoom=0.254810192408))
+image nozomi cafe thinking = Composite((480, 1000), (32, 20), Transform("images/nozomi/cafe_normal_hd.png", zoom=0.254810192408))
+image nozomi cafe worried = Composite((480, 1000), (32, 20), Transform("images/nozomi/cafe_normal_hd.png", zoom=0.254810192408))
+image nozomi casual angry = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_normal_hd.webp", zoom=0.239257812500))
+image nozomi casual annoyed = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_normal_hd.webp", zoom=0.239257812500))
+image nozomi casual confident = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_smile_hd.webp", zoom=0.239257812500))
+image nozomi casual cry = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_normal_hd.webp", zoom=0.239257812500))
+image nozomi casual flustered = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_shy_hd.webp", zoom=0.239257812500))
+image nozomi casual happy = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_smile_hd.webp", zoom=0.239257812500))
+image nozomi casual normal = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_normal_hd.webp", zoom=0.239257812500))
+image nozomi casual question = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_normal_hd.webp", zoom=0.239257812500))
+image nozomi casual sad = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_normal_hd.webp", zoom=0.239257812500))
+image nozomi casual serious = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_normal_hd.webp", zoom=0.239257812500))
+image nozomi casual shy = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_shy_hd.webp", zoom=0.239257812500))
+image nozomi casual smile = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_smile_hd.webp", zoom=0.239257812500))
+image nozomi casual surprised = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_shy_hd.webp", zoom=0.239257812500))
+image nozomi casual tease = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_smile_hd.webp", zoom=0.239257812500))
+image nozomi casual thinking = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_normal_hd.webp", zoom=0.239257812500))
+image nozomi casual worried = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_shy_hd.webp", zoom=0.239257812500))
+image nozomi sport angry = Composite((480, 1000), (91, 20), Transform("images/nozomi/sport_normal_hd.webp", zoom=0.239257812500))
+image nozomi sport annoyed = Composite((480, 1000), (91, 20), Transform("images/nozomi/sport_normal_hd.webp", zoom=0.239257812500))
+image nozomi sport confident = Composite((480, 1000), (91, 20), Transform("images/nozomi/sport_confident_hd.webp", zoom=0.239257812500))
+image nozomi sport cry = Composite((480, 1000), (91, 20), Transform("images/nozomi/sport_normal_hd.webp", zoom=0.239257812500))
+image nozomi sport flustered = Composite((480, 1000), (91, 20), Transform("images/nozomi/sport_surprised_hd.webp", zoom=0.239257812500))
+image nozomi sport happy = Composite((480, 1000), (91, 20), Transform("images/nozomi/sport_smile_hd.webp", zoom=0.239257812500))
+image nozomi sport normal = Composite((480, 1000), (91, 20), Transform("images/nozomi/sport_normal_hd.webp", zoom=0.239257812500))
+image nozomi sport question = Composite((480, 1000), (91, 20), Transform("images/nozomi/sport_surprised_hd.webp", zoom=0.239257812500))
+image nozomi sport sad = Composite((480, 1000), (91, 20), Transform("images/nozomi/sport_normal_hd.webp", zoom=0.239257812500))
+image nozomi sport serious = Composite((480, 1000), (91, 20), Transform("images/nozomi/sport_normal_hd.webp", zoom=0.239257812500))
+image nozomi sport shy = Composite((480, 1000), (91, 20), Transform("images/nozomi/sport_surprised_hd.webp", zoom=0.239257812500))
+image nozomi sport smile = Composite((480, 1000), (91, 20), Transform("images/nozomi/sport_smile_hd.webp", zoom=0.239257812500))
+image nozomi sport surprised = Composite((480, 1000), (91, 20), Transform("images/nozomi/sport_surprised_hd.webp", zoom=0.239257812500))
+image nozomi sport tease = Composite((480, 1000), (91, 20), Transform("images/nozomi/sport_confident_hd.webp", zoom=0.239257812500))
+image nozomi sport thinking = Composite((480, 1000), (91, 20), Transform("images/nozomi/sport_normal_hd.webp", zoom=0.239257812500))
+image nozomi sport worried = Composite((480, 1000), (91, 20), Transform("images/nozomi/sport_normal_hd.webp", zoom=0.239257812500))
+image nozomi summer angry = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_normal_hd.webp", zoom=0.239257812500))
+image nozomi summer annoyed = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_normal_hd.webp", zoom=0.239257812500))
+image nozomi summer confident = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_smile_hd.webp", zoom=0.239257812500))
+image nozomi summer cry = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_normal_hd.webp", zoom=0.239257812500))
+image nozomi summer flustered = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_shy_hd.webp", zoom=0.239257812500))
+image nozomi summer happy = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_smile_hd.webp", zoom=0.239257812500))
+image nozomi summer normal = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_normal_hd.webp", zoom=0.239257812500))
+image nozomi summer question = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_normal_hd.webp", zoom=0.239257812500))
+image nozomi summer sad = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_normal_hd.webp", zoom=0.239257812500))
+image nozomi summer serious = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_normal_hd.webp", zoom=0.239257812500))
+image nozomi summer shy = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_shy_hd.webp", zoom=0.239257812500))
+image nozomi summer smile = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_smile_hd.webp", zoom=0.239257812500))
+image nozomi summer surprised = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_shy_hd.webp", zoom=0.239257812500))
+image nozomi summer tease = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_smile_hd.webp", zoom=0.239257812500))
+image nozomi summer thinking = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_normal_hd.webp", zoom=0.239257812500))
+image nozomi summer worried = Composite((480, 1000), (57, 20), Transform("images/nozomi/casual_shy_hd.webp", zoom=0.239257812500))
+image nozomi swim angry = Composite((480, 1000), (32, 20), Transform("images/nozomi/swim_surprised_hd.png", zoom=0.254810192408))
+image nozomi swim annoyed = Composite((480, 1000), (32, 20), Transform("images/nozomi/swim_surprised_hd.png", zoom=0.254810192408))
+image nozomi swim confident = Composite((480, 1000), (32, 20), Transform("images/nozomi/swim_smile_hd.png", zoom=0.254810192408))
+image nozomi swim cry = Composite((480, 1000), (32, 20), Transform("images/nozomi/swim_shy_hd.png", zoom=0.254810192408))
+image nozomi swim flustered = Composite((480, 1000), (32, 20), Transform("images/nozomi/swim_surprised_hd.png", zoom=0.254810192408))
+image nozomi swim happy = Composite((480, 1000), (32, 20), Transform("images/nozomi/swim_smile_hd.png", zoom=0.254810192408))
+image nozomi swim normal = Composite((480, 1000), (32, 20), Transform("images/nozomi/swim_smile_hd.png", zoom=0.254810192408))
+image nozomi swim question = Composite((480, 1000), (32, 20), Transform("images/nozomi/swim_surprised_hd.png", zoom=0.254810192408))
+image nozomi swim sad = Composite((480, 1000), (32, 20), Transform("images/nozomi/swim_shy_hd.png", zoom=0.254810192408))
+image nozomi swim serious = Composite((480, 1000), (32, 20), Transform("images/nozomi/swim_smile_hd.png", zoom=0.254810192408))
+image nozomi swim shy = Composite((480, 1000), (32, 20), Transform("images/nozomi/swim_shy_hd.png", zoom=0.254810192408))
+image nozomi swim smile = Composite((480, 1000), (32, 20), Transform("images/nozomi/swim_smile_hd.png", zoom=0.254810192408))
+image nozomi swim surprised = Composite((480, 1000), (32, 20), Transform("images/nozomi/swim_surprised_hd.png", zoom=0.254810192408))
+image nozomi swim tease = Composite((480, 1000), (32, 20), Transform("images/nozomi/swim_smile_hd.png", zoom=0.254810192408))
+image nozomi swim thinking = Composite((480, 1000), (32, 20), Transform("images/nozomi/swim_smile_hd.png", zoom=0.254810192408))
+image nozomi swim worried = Composite((480, 1000), (32, 20), Transform("images/nozomi/swim_shy_hd.png", zoom=0.254810192408))
+image nozomi uniform angry = Composite((480, 1000), (32, 20), Transform("images/nozomi/uniform_angry_hd.webp", zoom=0.239257812500))
+image nozomi uniform annoyed = Composite((480, 1000), (32, 20), Transform("images/nozomi/uniform_angry_hd.webp", zoom=0.239257812500))
+image nozomi uniform confident = Composite((480, 1000), (32, 20), Transform("images/nozomi/uniform_tease_hd.webp", zoom=0.239257812500))
+image nozomi uniform cry = Composite((480, 1000), (32, 20), Transform("images/nozomi/uniform_sad_hd.webp", zoom=0.239257812500))
+image nozomi uniform flustered = Composite((480, 1000), (32, 20), Transform("images/nozomi/uniform_shy_hd.webp", zoom=0.239257812500))
+image nozomi uniform happy = Composite((480, 1000), (32, 20), Transform("images/nozomi/uniform_happy_hd.webp", zoom=0.239257812500))
+image nozomi uniform normal = Composite((480, 1000), (32, 20), Transform("images/nozomi/uniform_normal_hd.webp", zoom=0.239257812500))
+image nozomi uniform question = Composite((480, 1000), (32, 20), Transform("images/nozomi/uniform_normal_hd.webp", zoom=0.239257812500))
+image nozomi uniform sad = Composite((480, 1000), (32, 20), Transform("images/nozomi/uniform_sad_hd.webp", zoom=0.239257812500))
+image nozomi uniform serious = Composite((480, 1000), (32, 20), Transform("images/nozomi/uniform_normal_hd.webp", zoom=0.239257812500))
+image nozomi uniform shy = Composite((480, 1000), (32, 20), Transform("images/nozomi/uniform_shy_hd.webp", zoom=0.239257812500))
+image nozomi uniform smile = Composite((480, 1000), (32, 20), Transform("images/nozomi/uniform_normal_hd.webp", zoom=0.239257812500))
+image nozomi uniform surprised = Composite((480, 1000), (32, 20), Transform("images/nozomi/uniform_shy_hd.webp", zoom=0.239257812500))
+image nozomi uniform tease = Composite((480, 1000), (32, 20), Transform("images/nozomi/uniform_tease_hd.webp", zoom=0.239257812500))
+image nozomi uniform thinking = Composite((480, 1000), (32, 20), Transform("images/nozomi/uniform_normal_hd.webp", zoom=0.239257812500))
+image nozomi uniform worried = Composite((480, 1000), (32, 20), Transform("images/nozomi/uniform_sad_hd.webp", zoom=0.239257812500))
+image nozomi winter angry = Composite((480, 1000), (32, 20), Transform("images/nozomi/winter_annoyed_hd.png", zoom=0.254810192408))
+image nozomi winter annoyed = Composite((480, 1000), (32, 20), Transform("images/nozomi/winter_annoyed_hd.png", zoom=0.254810192408))
+image nozomi winter confident = Composite((480, 1000), (32, 20), Transform("images/nozomi/winter_smile_hd.png", zoom=0.254810192408))
+image nozomi winter cry = Composite((480, 1000), (32, 20), Transform("images/nozomi/winter_cry_hd.png", zoom=0.254810192408))
+image nozomi winter flustered = Composite((480, 1000), (32, 20), Transform("images/nozomi/winter_annoyed_hd.png", zoom=0.254810192408))
+image nozomi winter happy = Composite((480, 1000), (31, 20), Transform("images/nozomi/winter_happy_hd.png", zoom=0.255208333333))
+image nozomi winter normal = Composite((480, 1000), (32, 20), Transform("images/nozomi/winter_normal_hd.png", zoom=0.254810192408))
+image nozomi winter question = Composite((480, 1000), (32, 20), Transform("images/nozomi/winter_normal_hd.png", zoom=0.254810192408))
+image nozomi winter sad = Composite((480, 1000), (32, 20), Transform("images/nozomi/winter_sad_hd.png", zoom=0.254810192408))
+image nozomi winter serious = Composite((480, 1000), (32, 20), Transform("images/nozomi/winter_normal_hd.png", zoom=0.254810192408))
+image nozomi winter shy = Composite((480, 1000), (32, 20), Transform("images/nozomi/winter_annoyed_hd.png", zoom=0.254810192408))
+image nozomi winter smile = Composite((480, 1000), (32, 20), Transform("images/nozomi/winter_smile_hd.png", zoom=0.254810192408))
+image nozomi winter surprised = Composite((480, 1000), (32, 20), Transform("images/nozomi/winter_annoyed_hd.png", zoom=0.254810192408))
+image nozomi winter tease = Composite((480, 1000), (32, 20), Transform("images/nozomi/winter_smile_hd.png", zoom=0.254810192408))
+image nozomi winter thinking = Composite((480, 1000), (32, 20), Transform("images/nozomi/winter_normal_hd.png", zoom=0.254810192408))
+image nozomi winter worried = Composite((480, 1000), (32, 20), Transform("images/nozomi/winter_sad_hd.png", zoom=0.254810192408))
+image nozomi summer_alt normal = Composite((480, 1000), (-145, 20), Transform("images/nozomi/summer_alt_normal_hd.webp", zoom=0.239257812500))
+image nozomi sport_alt normal = Composite((480, 1000), (-139, 20), Transform("images/nozomi/sport_alt_normal_hd.webp", zoom=0.239257812500))
 
 transform nozomi_center:
     xalign 0.5

@@ -30,39 +30,57 @@ label v2_park_a:
     M "{cps=27.5}...아침부터 참 힘도 좋구만.{/cps}"
     "{cps=21}크리스마스 당일. 약속 시간까지 앞으로 32분.{/cps}"
     "{cps=21}일찍 와서 다행이다. 오늘만큼은 코코네를 기다리게 할 순 없지!{/cps}"
+    hide A_smiling
+    hide v2_a
+    show kokone winter normal at kokone_left
     A "{cps=24}그러게요. 저분들 아까부터 벌써 세 번째 타시네요~{/cps}"
     M "{cps=27.5}그러게 말이...{w=0.4} 으아악!!{/cps}"
     # 코코네 겨울 사복 | 뒤에서 빼꼼, 웃음
+    show kokone winter happy at kokone_left
     A "{cps=24}아하하핫! 그렇게나 놀라셨어요?{/cps}"
     M "{cps=27.5}ㅋ.. 코코네? 언제부터 와 있었어??{/cps}"
+    show kokone winter happy at kokone_left
     A "{cps=24}음~ 저분들이 처음 타실 때부터요?{/cps}"
     "{cps=21}...졌다.{/cps}"
     M "{cps=27.5}추운데 안에 들어가 있지 그랬어.{/cps}"
+    show kokone winter happy at kokone_left
     A "{cps=24}그럼 제가 먼저 발견 못 하잖아요.{/cps}"
     M "{cps=27.5}뭘?{/cps}"
+    show kokone winter happy at kokone_left
     A "{cps=24}저기서부터 혼자 입을 뻐끔뻐끔하시면서 걸어오시던데요?{/cps}"
     M "{cps=27.5}...어디서부터 봤다고?{/cps}"
+    show kokone winter happy at kokone_left
     A "{cps=24}저~기 횡단보도 건너편이요.{/cps}"
     "{cps=21}으아아... 하필 그걸 봤냐고!! 얼굴이 뜨겁다.{/cps}"
+    show kokone winter happy at kokone_left
     A "{cps=24}저기.. 무슨 말 하려고 했어요?{/cps}"
     M "{cps=27.5}그... 오늘 옷 되게 예쁘다고.{/cps}"
+    show kokone winter happy at kokone_left
     A "{cps=24}...!{/cps}"
     M "{cps=27.5}만나면 바로 얘기해 주려고 했는데... 아씨 이게 뭐야..{/cps}"
     # 코코네 | 목도리에 얼굴을 묻는다
+    show kokone winter happy at kokone_left
     A "{cps=24}...조금만 기다려 보세요.{/cps}"
     "{cps=21}웬일인지 코코네가 종종걸음으로 내 곁을 지나쳐 간다.{/cps}"
     "{cps=21}열 걸음쯤 갔을까. 고개를 돌리곤 다시 내 쪽을 향해 손을 흔든다.{/cps}"
-    A "{cps=24}센토 씨~!{w=0.3} 오래 기다리셨나요?{/cps}"
+    show kokone winter happy at kokone_left
+    A "{cps=24}[player_given_name!q] 씨~!{w=0.3} 오래 기다리셨나요?{/cps}"
     M "{cps=27.5}...풉. 아니. 나도 방금 왔어.{/cps}"
     M "{cps=27.5}코코네. 오늘 옷 되게 예쁘네.{/cps}"
-    A "{cps=24}후훗~ 고마워요. 센토 씨한테 잘 보이려고 입고 왔거든요.{/cps}"
+    show kokone winter happy at kokone_left
+    A "{cps=24}후훗~ 고마워요. [player_given_name!q] 씨한테 잘 보이려고 입고 왔거든요.{/cps}"
     M "{cps=27.5}...에?{/cps}"
+    show kokone winter happy at kokone_left
     A "{cps=24}자! 가요 가요~!{/cps}"
     $ story_clear_fx()
     scene bg roller_coaster
     with dissolve
+    hide A_smiling
+    hide v2_a
+    show kokone winter normal at kokone_left
     A "{cps=24}저기... 저거 아까 분명히 저렇게까지 높진 않았거든요..?{/cps}"
     M "{cps=27.5}걱정 마. 출발 전까지 옆에 있을게.{/cps}"
+    show kokone winter normal at kokone_left
     A "{cps=24}...출발하기 전까지만 손 잡아주실래요?{/cps}"
     "{cps=21}출발 안내가 나오자 손을 놓고 각자 안전 손잡이를 잡았다.{/cps}"
     # 효과음 | 체인이 감기다 뚝 멎는다
@@ -73,38 +91,50 @@ label v2_park_a:
     $ story_clear_fx()
     scene bg bumpercar
     with dissolve
-    A "{cps=24}센토 씨... 아직도 다리가 떨리네요.{/cps}"
+    hide A_smiling
+    hide v2_a
+    show kokone winter normal at kokone_left
+    A "{cps=24}[player_given_name!q] 씨... 아직도 다리가 떨리네요.{/cps}"
     M "{cps=27.5}괜찮아. 난 내가 지른 비명 때문에 귀 안 들릴까 봐 걱정인데.{/cps}"
+    show kokone winter normal at kokone_left
     A "{cps=24}네에~? 뭐라구요~?{/cps}"
     M "{cps=27.5}...야.{/cps}"
+    show kokone winter normal at kokone_left
     A "{cps=24}이히히ㅎㅎ{/cps}"
     "{cps=21}그나저나 우리 학교 가희께선 범퍼카도 상당히 잘 모신다.{/cps}"
     "{cps=21}코너에 몰린 날 빼내 주시기까지 하고...{/cps}"
+    show kokone winter normal at kokone_left
     A "{cps=24}거기 계시면 안 돼요~ 다쳐요~{/cps}"
     M "{cps=27.5}아 고마...{w=0.2} 야 잠깐만 방향이 이쪽인ㄷ{/cps}"
     $ story_fx("bumpercar")
     with hpunch
     "{cps=21}쾅!!{/cps}"
+    show kokone winter normal at kokone_left
     A "{cps=24}한 번 더요~!{/cps}"
     $ story_fx("bumpercar")
     with hpunch
     M "{cps=27.5}살려주세요!!!{/cps}"
     # 점심 식사 및 오후 산책
     "{cps=21}범퍼카에서 내리자 배가 고파졌다. 따뜻한 음식을 사서 벤치에 앉았다.{/cps}"
-    A "{cps=24}센토 씨. 오늘은 제가 자꾸 웃게 되네요.{/cps}"
+    show kokone winter normal at kokone_left
+    A "{cps=24}[player_given_name!q] 씨. 오늘은 제가 자꾸 웃게 되네요.{/cps}"
     M "{cps=27.5}나 놀리는 게 그렇게 재밌어?{/cps}"
+    show kokone winter happy at kokone_left
     A "{cps=24}후훗~ 그것도 조금은요. 그런데 그냥 같이 있는 게 즐거워요.{/cps}"
     "{cps=21}코코네가 종이컵을 내려놓으며 웃었다. 나는 잠시 그 얼굴을 바라봤다.{/cps}"
     if v2_result == "wrong":
         # 노조미를 떠올리는 센토. 실제 공통 추억만 언급.
         M "{cps=27.5}노조미는 오늘 뭐 하고 있으려나...{/cps}"
+        show kokone winter happy at kokone_left
         A "{cps=24}츠키시로 상이요?{/cps}"
         M "{cps=27.5}아... 그냥. 미안, 갑자기 생각나서.{/cps}"
         "{cps=21}휴대폰을 열었다가 다시 닫았다. 오늘은 코코네와 약속한 날이다. 그런데 왜 자꾸 다른 사람의 소식이 궁금한 걸까.{/cps}"
+        show kokone winter happy at kokone_left
         A "{cps=24}...그렇군요.{/cps}"
     elif v2_delegate:
         "{cps=21}코코네가 음식을 고르는 동안에도 나는 아이가 준비해 준 대화 목록을 확인했다.{/cps}"
-        A "{cps=24}센토 씨? 음식 식겠어요.{/cps}"
+        show kokone winter happy at kokone_left
+        A "{cps=24}[player_given_name!q] 씨? 음식 식겠어요.{/cps}"
         M "{cps=27.5}아! 미안. 이제 먹을게.{/cps}"
     # 오후에서 석양으로 시간 경과
     "{cps=21}식사를 마치고 기념품 가게와 크리스마스 장식을 구경했다. 어느새 햇빛이 낮아지고 있었다.{/cps}"
@@ -112,17 +142,25 @@ label v2_park_a:
     scene bg big_wheel_out
     with dissolve
     "{cps=21}몇 번을 더 얻어맞고 나오니 가로수에 매달린 작은 전구들이 하나둘 눈을 뜨기 시작했다.{/cps}"
+    hide A_smiling
+    hide v2_a
+    show kokone winter normal at kokone_left
     A "{cps=24}아! 관람차다!!{/cps}"
-    A "{cps=24}센토 씨. 우리 저거 타러 갈래요..?{/cps}"
+    show kokone winter normal at kokone_left
+    A "{cps=24}[player_given_name!q] 씨. 우리 저거 타러 갈래요..?{/cps}"
     if v2_delegate:
         M "{cps=27.5}좋은 선택이야. 관람차는 연인 만족도가 가장 높은 놀이기...{/cps}"
-        A "{cps=24}...센토 씨?{/cps}"
+        show kokone winter normal at kokone_left
+        A "{cps=24}...[player_given_name!q] 씨?{/cps}"
         M "{cps=27.5}으응?{/cps}"
+        show kokone winter normal at kokone_left
         A "{cps=24}아까 횡단보도에서요. 그 말도 연습하셨어요?{/cps}"
         M "{cps=27.5}...아니 그게..{/cps}"
+        show kokone winter normal at kokone_left
         A "{cps=24}...일단 타요. 뒤에 사람들 기다리시네요.{/cps}"
     else:
         M "{cps=27.5}무섭지 않겠어?{/cps}"
+        show kokone winter normal at kokone_left
         A "{cps=24}글쎄요~ 오늘은 제가 잡아드려야 될 것 같기도 하고..{/cps}"
         "{cps=21}대답할 틈도 없이 내 손바닥에 찍힌 네 개의 자국 위로 손가락이 하나씩 포개졌다.{/cps}"
     # 관람차 탑승. 직원의 안내에 따라 자리에 앉는다.
@@ -137,7 +175,7 @@ label v2_park_b:
     $ story_clear_fx()
     scene bg amm_park
     with dissolve
-    show nozomi winter smile at nozomi_center
+    show nozomi winter happy at nozomi_center
     B "{cps=30}여기야 여기~!{w=0.3} 빨리빨리 와~!{/cps}"
     M "{cps=27.5}빨리 갈게 지금 ㅂ..{/cps}"
     "{cps=21}...응?{/cps}"
@@ -145,36 +183,36 @@ label v2_park_b:
     show nozomi winter annoyed at nozomi_center
     B "{cps=30}야!! 거기서 뭐해! 빨리 와아아!!{/cps}"
     M "{cps=27.5}아니 니가 오면 되잖아!!{/cps}"
-    show nozomi winter normal at nozomi_center
+    show nozomi winter angry at nozomi_center
     B "{cps=30}나 지금 못 가거든?!{/cps}"
     # 노조미 겨울 사복 | 양손 가득 붕어빵과 음료
     "{cps=21}양손에 종이컵 하나씩. 팔 사이에 위태롭게 끼워져 있는 종이봉투 하나.{/cps}"
     "{cps=21}그리고 입에 물려있는...{w=0.3} 붕어 대가리.{/cps}"
     M "{cps=27.5}대체 얼마나 배가 고팠던 거냐.{/cps}"
-    show nozomi winter normal at nozomi_center
+    show nozomi winter annoyed at nozomi_center
     B "{cps=30}으으으음!!{/cps}"
     M "{cps=27.5}뭔 소리야.{/cps}"
-    show nozomi winter normal at nozomi_center
+    show nozomi winter angry at nozomi_center
     B "{cps=30}받으라고 쫌!!!{/cps}"
     "{cps=21}녀석이 내 손에 쥐여준 코코아는 아직도 뜨거웠다.{/cps}"
     M "{cps=27.5}고마워. 손이 꽁꽁 얼었는데 마침 잘됐다.{/cps}"
-    show nozomi winter smile at nozomi_center
+    show nozomi winter happy at nozomi_center
     B "{cps=30}그치? 내가 센스가 좀 있지~!{/cps}"
     "{cps=21}컵을 두 손으로 감싸니 손끝에 조금씩 온기가 돌아왔다.{/cps}"
     "{cps=21}그제야 노조미의 얼굴을 제대로 바라볼 여유가 생겼다.{/cps}"
     "{cps=21}귀밑에서 조그만 눈송이 하나가 반짝거렸다.{/cps}"
     M "{cps=27.5}...너 귀걸이도 하네?{/cps}"
-    show nozomi winter normal at nozomi_center
+    show nozomi winter happy at nozomi_center
     B "{cps=30}어..?{w=0.3} 어!! 보였어??{/cps}"
-    show nozomi winter normal at nozomi_center
+    show nozomi winter happy at nozomi_center
     B "{cps=30}아까부터 이쪽으로만 고개 돌리고 있었는데! 히힛{/cps}"
     M "{cps=27.5}그래서 빵을 옆으로 먹은 거야?{/cps}"
-    show nozomi winter normal at nozomi_center
+    show nozomi winter angry at nozomi_center
     B "{cps=30}...진짜 한 대만 때리면 안 돼?{/cps}"
     M "{cps=27.5}예쁘다고. 잘 어울려.{/cps}"
-    show nozomi winter normal at nozomi_center
+    show nozomi winter annoyed at nozomi_center
     B "{cps=30}...{/cps}"
-    show nozomi winter normal at nozomi_center
+    show nozomi winter annoyed at nozomi_center
     B "{cps=30}...그거 빵 두 개 다 너 먹어라.{/cps}"
     $ story_clear_fx()
     scene bg roundabout
@@ -185,32 +223,33 @@ label v2_park_b:
     B "{cps=30}뭐 어때! 나 이거 타고 싶다고~!{/cps}"
     M "{cps=27.5}하하. 알았어. 너 먼저 골라.{/cps}"
     "{cps=21}노조미는 백마를 골랐고 나는 그 옆에 앉았다. 음악이 시작되자 천천히 풍경이 움직인다.{/cps}"
-    show nozomi winter normal at nozomi_center
-    B "{cps=30}센토! 저기 거울 봐봐! 우리 둘 다 나온다!{/cps}"
+    show nozomi winter happy at nozomi_center
+    B "{cps=30}[player_given_name!q]! 저기 거울 봐봐! 우리 둘 다 나온다!{/cps}"
     M "{cps=27.5}뭐야. 너 표정 왜 그래ㅋㅋㅋ{/cps}"
-    show nozomi winter normal at nozomi_center
+    show nozomi winter angry at nozomi_center
     B "{cps=30}네 얼굴부터 봐라!!{/cps}"
     "{cps=21}작은 거울 속에서 눈이 마주칠 때마다 웃음이 터졌다. 음악이 멈추고 직원이 내리라고 할 때까지 그랬다.{/cps}"
     $ story_clear_fx()
     scene bg roller_coaster
     with dissolve
     M "{cps=27.5}자! 그럼 이번엔 내가 타고 싶은 거!{/cps}"
-    show nozomi winter normal at nozomi_center
+    show nozomi winter worried at nozomi_center
     B "{cps=30}...나 말 한 번만 더 타면 안 될까?{/cps}"
     M "{cps=27.5}안 돼.{/cps}"
-    show nozomi winter normal at nozomi_center
+    show nozomi winter shy at nozomi_center
     B "{cps=30}그럼 손...{/cps}"
     M "{cps=27.5}응?{/cps}"
-    show nozomi winter normal at nozomi_center
+    show nozomi winter shy at nozomi_center
     B "{cps=30}아 손 좀 달라고오!! 쪽팔리게 진짜..{/cps}"
     "{cps=21}출발 전 잠깐 손을 잡아주었다. 안내에 따라 손을 놓고 각자 손잡이를 잡자 열차가 천천히 올라갔다.{/cps}"
-    show nozomi winter normal at nozomi_center
+    show nozomi winter worried at nozomi_center
     B "{cps=30}야... 이거 생각보다 높잖아!!{/cps}"
     M "{cps=27.5}괜찮아! 금방 끝나!{/cps}"
     with hpunch
-    show nozomi winter normal at nozomi_center
+    show nozomi winter worried at nozomi_center
     B "{cps=30}으아아아아악!!{/cps}"
     M "{cps=27.5}으아아아악!!!{/cps}"
+    show nozomi winter happy at nozomi_center
     "{cps=21}내리고 나서 한동안 둘 다 말이 없었다. 그러다 서로의 얼굴을 보고 동시에 웃었다.{/cps}"
     $ story_clear_fx()
     scene bg bumpercar
@@ -221,14 +260,14 @@ label v2_park_b:
     show nozomi winter surprised at nozomi_center
     B "{cps=30}으악!! 야! 방금은 좀 셌거든?!{/cps}"
     M "{cps=27.5}아까 롤러코스터에서 내 귀에다 소리 지른 값이다!{/cps}"
-    show nozomi winter normal at nozomi_center
+    show nozomi winter annoyed at nozomi_center
     B "{cps=30}허... 그렇게 나오시겠다 이거지?{/cps}"
     "{cps=21}저 멀리까지 후진한 노조미가 야무지게 고개를 끄덕인다.{/cps}"
     M "{cps=27.5}...잠깐. 잠깐만 노조미. 우리 대화로 풀ㅈ..{/cps}"
     $ story_fx("bumpercar")
     with hpunch
     "{cps=21}쾅!!!{/cps}"
-    show nozomi winter normal at nozomi_center
+    show nozomi winter happy at nozomi_center
     B "{cps=30}아하하하하핫!! 얼굴 봐ㅋㅋㅋㅋ{/cps}"
     "{cps=21}웃느라 핸들을 놓쳐버린 녀석과 나란히 벽에 처박혔다.{/cps}"
     "{cps=21}...아 배 아파. 이 녀석이랑 있으면 가끔씩 숨 쉬는 법을 까먹는다니깐.{/cps}"
@@ -242,40 +281,40 @@ label v2_park_b:
     if v2_result == "wrong":
         "{cps=21}다음이라는 말에 문득 코코네의 얼굴이 떠올랐다. 처음 등교하던 날의 인사. 그리고 크리스마스에 마음을 전하겠다는 내 다짐.{/cps}"
         M "{cps=27.5}코코네도 이런 곳 좋아하려나...{/cps}"
-        show nozomi winter normal at nozomi_center
+        show nozomi winter annoyed at nozomi_center
         B "{cps=30}...갑자기 코코네 얘기는 왜 해?{/cps}"
         M "{cps=27.5}아니. 그냥 생각났어. 미안.{/cps}"
-        show nozomi winter normal at nozomi_center
+        show nozomi winter sad at nozomi_center
         B "{cps=30}...그래.{/cps}"
     elif v2_delegate:
         "{cps=21}노조미가 웃는 사이 휴대폰에서 다음 대화 주제를 확인했다.{/cps}"
-        show nozomi winter normal at nozomi_center
+        show nozomi winter annoyed at nozomi_center
         B "{cps=30}야. 나 여기 있거든?{/cps}"
         M "{cps=27.5}아, 미안!{/cps}"
     "{cps=21}그 뒤로 상점들을 구경하고 산책했다. 해가 기울자 전구들이 하나둘 켜졌다.{/cps}"
     $ story_clear_fx()
     scene bg big_wheel_out
     with dissolve
-    show nozomi winter annoyed at nozomi_center
+    show nozomi winter happy at nozomi_center
     B "{cps=30}어! 관람차야!!{/cps}"
-    show nozomi winter normal at nozomi_center
+    show nozomi winter shy at nozomi_center
     B "{cps=30}...우리 저거 탈래?{/cps}"
     if v2_delegate:
         M "{cps=27.5}좋은 선택이야. 관람차는 연인 만족도가 가장 높은 놀이기구거든.{/cps}"
-        show nozomi winter normal at nozomi_center
+        show nozomi winter smile at nozomi_center
         B "{cps=30}...뭐야 그게ㅋㅋ 너 어디서 그런 것도 배워왔냐?{/cps}"
         M "{cps=27.5}그야 모든 상황에 대처하려면...{/cps}"
-        show nozomi winter normal at nozomi_center
+        show nozomi winter annoyed at nozomi_center
         B "{cps=30}...또 걔야?{/cps}"
         M "{cps=27.5}ㅇ.. 어?{/cps}"
-        show nozomi winter normal at nozomi_center
+        show nozomi winter sad at nozomi_center
         B "{cps=30}...줄이나 서자. 춥다.{/cps}"
     else:
         M "{cps=27.5}이번에도 내가 손 잡아줘야 돼?{/cps}"
-        show nozomi winter normal at nozomi_center
+        show nozomi winter smile at nozomi_center
         B "{cps=30}뭔 소리야. 아까 롤러코스터에서 더 크게 소리 지른 건 넌데?{/cps}"
         M "{cps=27.5}...기억력 한번 더럽게 좋네.{/cps}"
-        show nozomi winter smile at nozomi_center
+        show nozomi winter shy at nozomi_center
         B "{cps=30}그치?{w=0.4} ...오늘은 안 잊어버렸으면 좋겠다.{/cps}"
     # 관람차 탑승. 직원의 안내에 따라 자리에 앉는다.
     "직원" "{cps=25}두 분이시죠? 이쪽으로 타세요~{/cps}"
@@ -289,37 +328,47 @@ label v2_park_both:
     $ story_clear_fx()
     scene bg amm_park
     with dissolve
-    A "{cps=24}센토 씨~! 여기예요!{/cps}"
+    hide A_smiling
+    hide v2_a
+    show kokone winter normal at kokone_left
+    A "{cps=24}[player_given_name!q] 씨~! 여기예요!{/cps}"
     show nozomi winter annoyed at nozomi_right
     B "{cps=30}야!! 뛰어 뛰어!! 5초 남았어!!{/cps}"
     M "{cps=27.5}ㅁ.. 뭐가?!{/cps}"
-    show nozomi winter normal at nozomi_right
+    show nozomi winter happy at nozomi_right
     B "{cps=30}3! 2! 하나!!{/cps}"
     # 효과음 | 셔터
     $ story_fx("camera")
     "{cps=21}찰칵!{/cps}"
+    show kokone winter normal at kokone_left
     A "{cps=24}아...{/cps}"
-    show nozomi winter normal at nozomi_right
+    show nozomi winter sad at nozomi_right
     B "{cps=30}아...{/cps}"
     M "{cps=27.5}...뭐야. 왜 그래?{/cps}"
     show nozomi winter normal at nozomi_right
     B "{cps=30}코코네짱. 이거 봐봐.{/cps}"
+    show kokone winter happy at kokone_left
     A "{cps=24}아하하하핫!! 아 죄송해요..! 죄송한데 이게...ㅎㅎㅎ{/cps}"
     "{cps=21}트리 앞에서 나란히 브이를 하고 있는 두 여자아이.{/cps}"
     "{cps=21}그리고 그 사이로 힘차게 뛰어들고 있는...{/cps}"
     M "{cps=27.5}야 내 얼굴은 어디 가고 목도리만 있냐?{/cps}"
-    show nozomi winter smile at nozomi_right
+    show nozomi winter happy at nozomi_right
     B "{cps=30}빨간 게 딱 리본 같고 좋네 뭐~!{/cps}"
     M "{cps=27.5}지워.{/cps}"
+    show kokone winter happy at kokone_left
     A "{cps=24}싫어요.{/cps}"
     M "{cps=27.5}...코코네??{/cps}"
+    show kokone winter happy at kokone_left
     A "{cps=24}저희 셋이서 찍은 첫 사진이잖아요.{/cps}"
     $ story_clear_fx()
     scene bg roundabout
     with dissolve
     "{cps=21}그리하여 두 번째 사진은 회전목마에 타서 찍기로 했다.{/cps}"
-    show nozomi winter normal at nozomi_right
+    show nozomi winter happy at nozomi_right
     B "{cps=30}코코네짱! 지금이야!{/cps}"
+    hide A_smiling
+    hide v2_a
+    show kokone winter normal at kokone_left
     A "{cps=24}네! 하나 둘~!{/cps}"
     $ story_fx("camera")
     "{cps=21}찰칵!{/cps}"
@@ -329,8 +378,11 @@ label v2_park_both:
     $ story_clear_fx()
     scene bg bumpercar
     with dissolve
+    hide A_smiling
+    hide v2_a
+    show kokone winter normal at kokone_left
     A "{cps=24}그럼 이번엔 제가 저쪽으로 몰 테니깐요!{/cps}"
-    show nozomi winter normal at nozomi_right
+    show nozomi winter happy at nozomi_right
     B "{cps=30}오케이! 나한테 맡겨!{/cps}"
     M "{cps=27.5}저기요? 사진 찍는 거 아니었나요??{/cps}"
     $ story_fx("bumpercar")
@@ -340,55 +392,67 @@ label v2_park_both:
     with hpunch
     "{cps=21}콰앙!!{/cps}"
     M "{cps=27.5}으어억...!{/cps}"
-    show nozomi winter smile at nozomi_right
+    show nozomi winter happy at nozomi_right
     B "{cps=30}작전 성공~!!{/cps}"
+    show kokone winter normal at kokone_left
     A "{cps=24}꺄아~! 해냈어요!!{/cps}"
     "{cps=21}머리 위에서 짝! 하는 경쾌한 소리가 들렸다.{/cps}"
     "{cps=21}...언제부터 둘이 저렇게 죽이 잘 맞았대?{/cps}"
-    show nozomi winter normal at nozomi_right
+    show nozomi winter surprised at nozomi_right
     B "{cps=30}야. 왜 그렇게 웃고 있어?{/cps}"
     M "{cps=27.5}응? 내가?{/cps}"
     "{cps=21}그러게. 얻어맞은 건 난데.{/cps}"
     "{cps=21}저 둘이 마주 보고 웃는 게 뭐가 그렇게 좋았을까.{/cps}"
     # 세 사람이 실제로 서로를 배려하는 장면
     "{cps=21}놀이기구에서 내린 우리는 따뜻한 음료를 사서 벤치에 앉았다.{/cps}"
-    show nozomi winter normal at nozomi_right
+    show nozomi winter worried at nozomi_right
     B "{cps=30}코코네짱! 손 엄청 차갑다! 장갑 안 가져왔어?{/cps}"
+    show kokone winter normal at kokone_left
     A "{cps=24}네... 깜빡했지 뭐예요.{/cps}"
-    show nozomi winter normal at nozomi_right
+    show nozomi winter smile at nozomi_right
     B "{cps=30}그럼 이거 하나 써. 난 컵 들고 있으면 되니까!{/cps}"
+    show kokone winter normal at kokone_left
     A "{cps=24}정말요? 고마워요, 노조미 씨.{/cps}"
     "{cps=21}노조미가 장갑 한 짝을 건넸다. 코코네는 장갑을 끼고 웃으며 컵을 두 사람 사이에 놓았다.{/cps}"
+    show kokone winter normal at kokone_left
     A "{cps=24}그럼 이쪽 손은 같이 따뜻하게 해요~{/cps}"
-    show nozomi winter normal at nozomi_right
+    show nozomi winter happy at nozomi_right
     B "{cps=30}오오! 좋다!{/cps}"
     M "{cps=27.5}하하. 둘이 잘 맞네.{/cps}"
     if v2_delegate:
         "{cps=21}두 사람이 웃는 동안 나는 아이가 준비한 대화 내용을 확인했다. 저녁에 할 말을 잊으면 안 되니까.{/cps}"
-        A "{cps=24}센토 씨도 이쪽으로 오세요~{/cps}"
+        show kokone winter normal at kokone_left
+        A "{cps=24}[player_given_name!q] 씨도 이쪽으로 오세요~{/cps}"
         M "{cps=27.5}응! 잠깐만.{/cps}"
     "{cps=21}세 사람의 이야기는 음료가 식을 때까지 이어졌다. 잠시 후, 우리는 관람차 쪽으로 걸어갔다.{/cps}"
     $ story_clear_fx()
     scene bg two_sky
     with dissolve
     "{cps=21}한쪽 하늘엔 아직 채 저물지 못한 저녁놀이, 반대편엔 벌써 달이 걸려 있었다.{/cps}"
+    hide A_smiling
+    hide v2_a
+    show kokone winter normal at kokone_left
     A "{cps=24}아... 어떡하죠? 이쪽으로 찍으면 달이 안 나와요.{/cps}"
-    show nozomi winter normal at nozomi_right
+    show nozomi winter happy at nozomi_right
     B "{cps=30}그럼 저기서 찍으면 되잖아!{/cps}"
     $ story_clear_fx()
     scene bg big_wheel_out
     with dissolve
     M "{cps=27.5}...관람차?{/cps}"
-    show nozomi winter normal at nozomi_right
+    show nozomi winter happy at nozomi_right
     B "{cps=30}저 위에선 둘 다 보일 거 아냐. 가자!{/cps}"
     if v2_delegate:
         M "{cps=27.5}좋은 선택이야. 관람차는 연인 만족도가 가장 높은...{/cps}"
+        hide A_smiling
+        hide v2_a
+        show kokone winter normal at kokone_left
         A "{cps=24}...연인이요?{/cps}"
         show nozomi winter normal at nozomi_right
         B "{cps=30}누구랑 누가?{/cps}"
         M "{cps=27.5}...어?{/cps}"
         "{cps=21}...잠깐. 분명 여기서 질문을 하는 건 내 쪽이었는데..?{/cps}"
     else:
+        show kokone winter normal at kokone_left
         A "{cps=24}근데 또 한 명이 사진 찍어주면 두 명밖에 안 나오잖아요.{/cps}"
         M "{cps=27.5}이번엔 내가 찍을게. 팔 길잖아.{/cps}"
         show nozomi winter normal at nozomi_right

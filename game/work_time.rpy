@@ -518,10 +518,10 @@ init python:
 
 transform customer_fade_in:
     alpha 0.0
-    linear 2.0 alpha 1.0
+    linear 0.4 alpha 1.0
 transform customer_fade_out:
     alpha 1.0
-    linear 2.0 alpha 0.0
+    linear 0.4 alpha 0.0
 
 # ======================================================================================================================================================
 # ======================================================================================================================================================
@@ -581,23 +581,27 @@ screen part_time():
     if not tutorial_active:
         # 손님 등장
         if work_phase == "entering":
-            timer 2.0 action Function(place_product)
+            timer 0.4 action Function(place_product)
 
         # 상품 배치
         elif work_phase == "placing":
-            timer 1.0 repeat True action Function(place_product)
+            timer 0.3 repeat True action Function(place_product)
 
         # 결제 및 포장 완료
         elif work_phase == "complete":
-            timer 1.0 action Function(leave_customer)
+            timer 0.3 action Function(leave_customer)
 
         # 손님 퇴장
         elif work_phase == "leaving":
-            timer 2.0 action Function(finish_customer)
+            timer 0.4 action Function(finish_customer)
 
         # 다음 손님 등장
         elif work_phase == "waiting":
-            timer 1.0 action Function(create_customer)
+            timer 0.3 action Function(create_customer)
+
+        # 아르바이트 종료
+        elif work_phase == "work_finished":
+            timer 2.0 action Function(finish_work)
 
 
 # ======================================================================================================================================================

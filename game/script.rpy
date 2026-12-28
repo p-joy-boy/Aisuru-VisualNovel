@@ -12,6 +12,9 @@ default harem = False
 
 
 label start:
+    call screen aisuru_player_name
+    $ player_surname, player_given_name = _return
+    $ renpy.block_rollback()
     jump aisuru_v2_start
 
     return

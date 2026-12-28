@@ -1,7 +1,7 @@
 # AI 비서 — 저장 가능한 상태
 default v2_ai_talk_count = 0
 default v2_ai_question_day = {}
-default v2_ai_home_reply = "무엇을 도와드릴까요, 센토님?"
+default v2_ai_home_reply = "무엇을 도와드릴까요, [player_given_name!q]님?"
 default v2_ai_daily_day = 0
 default v2_ai_daily_total = 0
 default v2_ai_seen_thresholds = []
@@ -37,7 +37,7 @@ init python:
 
     def v2_ai_open():
         global v2_ai_home_reply
-        v2_ai_home_reply = "무엇을 도와드릴까요, 센토님?"
+        v2_ai_home_reply = "무엇을 도와드릴까요, %s님?" % player_given_name
         play_house_click()
         renpy.show_screen("v2_ai_home")
         check_tutorial("ai")
@@ -52,7 +52,7 @@ init python:
             base = "점차 가까워지고 있는 것으로 보입니다."
         else:
             base = "아직 충분한 정보가 확보되지 않았습니다."
-        extra = ["", "상대방의 이야기를 직접 들어 보시는 것을 권장합니다.", "이전에 나눈 대화를 떠올려 자연스럽게 다음 대화를 시작해 보십시오.", "다음 대화의 초안을 제안합니다. 오늘은 어떻게 지냈어? 괜찮다면 이야기하고 싶어.", "향후 대화에 필요한 답변은 제가 준비하겠습니다. 센토님께서는 준비된 답변을 사용하시면 됩니다."]
+        extra = ["", "상대방의 이야기를 직접 들어 보시는 것을 권장합니다.", "이전에 나눈 대화를 떠올려 자연스럽게 다음 대화를 시작해 보십시오.", "다음 대화의 초안을 제안합니다. 오늘은 어떻게 지냈어? 괜찮다면 이야기하고 싶어.", "향후 대화에 필요한 답변은 제가 준비하겠습니다. %s님께서는 준비된 답변을 사용하시면 됩니다." % player_given_name]
         return name + " 씨와의 관계를 분석했습니다.\n" + base + ("\n" + extra[stage] if stage else "")
 
     def v2_ai_advice():
@@ -63,7 +63,7 @@ init python:
         else:
             target = "코코네 씨" if v2_a > v2_b else "노조미 씨"
             base = target + "와의 관계에서 더 긍정적인 변화가 관찰됩니다."
-        extra = [target + "과 시간을 보내는 것을 권장합니다.", target + "에게 먼저 안부를 물어보십시오. 상대의 반응도 살펴보시기 바랍니다.", "이전에 나눈 이야기를 바탕으로 다음 만남을 제안해 보십시오. 상대방의 의사를 확인하는 것도 중요합니다.", "메시지 초안을 작성했습니다. 지난번에 함께한 시간이 즐거웠어. 다음에도 같이 이야기할 수 있을까?", "다음 행동과 답변은 제가 준비하겠습니다. 센토님께서는 제 분석 결과에 따라 행동하시면 됩니다."]
+        extra = [target + "과 시간을 보내는 것을 권장합니다.", target + "에게 먼저 안부를 물어보십시오. 상대의 반응도 살펴보시기 바랍니다.", "이전에 나눈 이야기를 바탕으로 다음 만남을 제안해 보십시오. 상대방의 의사를 확인하는 것도 중요합니다.", "메시지 초안을 작성했습니다. 지난번에 함께한 시간이 즐거웠어. 다음에도 같이 이야기할 수 있을까?", "다음 행동과 답변은 제가 준비하겠습니다. %s님께서는 제 분석 결과에 따라 행동하시면 됩니다." % player_given_name]
         return base + "\n" + extra[stage]
 
     def v2_ai_question(kind):
@@ -112,7 +112,7 @@ screen v2_ai_warning():
             xsize 950
             vbox:
                 spacing 24
-                text "센토" size 32 color "#B5C9ED"
+                text "[player_given_name!q]" size 32 color "#B5C9ED"
                 text line size 32
                 if threshold == 35:
                     text "AI에게 판단을 맡기는 일이 반복되고 있습니다. 앞으로의 선택에 주의하세요." size 26 color "#E6B5CF"
@@ -132,7 +132,10 @@ label v2_ai_story_warning:
 label v2_ai_prepare(kind):
     scene bg M_house_night
     show AI_normal as v2_ai at center:
-        zoom 0.5
+        xysize (700, 950)
+        fit "contain"
+        xalign 0.5
+        yalign 1.0
     if kind == "movie":
         AI "{cps=33.5}영화 관람 전 잘 차려진 옷을 준비하고 장착하는 것을 권장합니다.{/cps}"
     elif kind == "birthday":
@@ -212,6 +215,7 @@ screen v2_ai_home():
                         draggable True
                         scrollbars "vertical"
                         text v2_ai_home_reply:
+                            substitute True
                             size 28
                             color "#F1F5FF"
                             xmaximum 600
@@ -256,7 +260,10 @@ label v2_ai_talk:
     with dissolve
 
     show AI_normal as v2_ai at center:
-        zoom 0.5
+        xysize (700, 950)
+        fit "contain"
+        xalign 0.5
+        yalign 1.0
 
     if v2_ai_talk_count == 1:
 
@@ -291,7 +298,7 @@ label v2_ai_talk:
 
 label v2_ai_ch1:
 
-    AI "{cps=33.5}센토님. 오늘 평소와 다른 감정 변화가 관찰되었습니다.{/cps}"
+    AI "{cps=33.5}[player_given_name!q]님. 오늘 평소와 다른 감정 변화가 관찰되었습니다.{/cps}"
 
     M "{cps=27.5}응? 갑자기 무슨 소리야?{/cps}"
 
@@ -339,7 +346,7 @@ label v2_ai_ch1:
 
 label v2_ai_ch2:
 
-    AI "{cps=33.5}오늘도 수고하셨습니다, 센토님.{/cps}"
+    AI "{cps=33.5}오늘도 수고하셨습니다, [player_given_name!q]님.{/cps}"
 
     M "{cps=27.5}아으... 오늘은 진짜 힘들었다.{/cps}"
 
@@ -403,7 +410,7 @@ label v2_ai_ch2:
 
 label v2_ai_ch3:
 
-    AI "{cps=33.5}센토님. 오늘의 외출은 즐거우셨습니까?{/cps}"
+    AI "{cps=33.5}[player_given_name!q]님. 오늘의 외출은 즐거우셨습니까?{/cps}"
 
     M "{cps=27.5}응. 생각보다 훨씬.{/cps}"
 
@@ -420,7 +427,7 @@ label v2_ai_ch3:
 
             AI "{cps=33.5}상대방에 대한 관심과 친밀감이 증가하고 있는 것으로 추정됩니다.{/cps}"
 
-            AI "{cps=33.5}다만, 그것이 사랑인지에 대한 판단은 센토님의 몫입니다.{/cps}"
+            AI "{cps=33.5}다만, 그것이 사랑인지에 대한 판단은 [player_given_name!q]님의 몫입니다.{/cps}"
 
         "내가 누구를 좋아하는지 알려줘.":
             $ renpy.block_rollback()
@@ -498,9 +505,9 @@ label v2_ai_ch4:
 label v2_ai_ch5:
 
     if aisuru_score() >= 10:
-        AI "{cps=33.5}센토님. 최근 대인관계에 관한 질문이 반복적으로 확인되고 있습니다.{/cps}"
+        AI "{cps=33.5}[player_given_name!q]님. 최근 대인관계에 관한 질문이 반복적으로 확인되고 있습니다.{/cps}"
     else:
-        AI "{cps=33.5}센토님. 오늘의 학예제는 즐거우셨습니까?{/cps}"
+        AI "{cps=33.5}[player_given_name!q]님. 오늘의 학예제는 즐거우셨습니까?{/cps}"
 
     M "{cps=27.5}그래?{/cps}"
 
@@ -533,6 +540,6 @@ label v2_ai_ch5:
         "아니. 내 말은 내가 생각할게.":
             $ renpy.block_rollback()
 
-            AI "{cps=33.5}알겠습니다. 센토님의 판단을 존중하겠습니다.{/cps}"
+            AI "{cps=33.5}알겠습니다. [player_given_name!q]님의 판단을 존중하겠습니다.{/cps}"
 
     return
